@@ -1,0 +1,19 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 打包产物
+dist/
+*.zip
+SHA256SUMS
+
+# 过程/临时文件
+自测记录.md
+.DS_Store
+Thumbs.db
+*.tmp
+
+# 编辑器
+.vscode/
+.idea/

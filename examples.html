@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI语调消除大师 · 改写对照示例</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.7;color:#222}
+h1{font-size:24px} h2{font-size:18px;margin-top:32px;border-bottom:1px solid #eee;padding-bottom:6px}
+.box{background:#f7f7f7;border-left:3px solid #888;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
+.after{border-left-color:#2a7}
+.meta{color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<h1>AI语调消除大师 · 改写对照示例</h1>
+<p class="meta">以下示例用于展示改写方向。所有事实、数字与判断均保留，只调整表达。示例中的人物、数据、经历、观点不得移入你的稿件。</p>
+
+<h2>示例 1 · 工作周报（去官话，数字保留）</h2>
+<p><b>原文</b></p>
+<div class="box">本周，团队围绕核心目标，持续推进各项工作，取得了阶段性成果。导出接口从 8 秒降到 1.5 秒，瓶颈是没走索引。</div>
+<p><b>改写</b></p>
+<div class="box after">本周导出接口从 8 秒降到 1.5 秒，瓶颈原来在没走索引。</div>
+<p class="meta">删去「围绕核心目标」「持续推进」「阶段性成果」等框架句；8 秒 → 1.5 秒、瓶颈归因原样保留。</p>
+
+<h2>示例 2 · 只审不改（给清单，不动原文）</h2>
+<p><b>用户请求</b>：看看哪里像 AI，先别改。</p>
+<p><b>输出</b>（问题清单，无改写稿、无评分）：</p>
+<div class="box after">1. 句首「围绕日常开销记录这一核心需求」——框架式开场，无信息量。
+2. 「对每天的开销进行记录」——「进行＋动词」名词化，建议还原为「记录每天的开销」。</div>
+<p class="meta">只审模式下不写回文件，文件前后哈希一致。</p>
+
+<h2>示例 3 · 随笔（保留文学性与犹豫）</h2>
+<p><b>原文</b></p>
+<div class="box">昨晚回来得晚，面也煮过了头。我端着碗坐在窗边，吃到一半才发现灯没开。楼下有人收摊，铁门拉下来，声音拖了很长。我没什么特别的感想，只是觉得，今天总算过去了。</div>
+<p><b>改写</b></p>
+<div class="box after">昨晚回来得晚，面也煮过了头。我端着碗坐在窗边，吃到一半才发现灯没开。楼下有人收摊，铁门拉下来，声音拖得很长。我没什么特别的感想，只是觉得，今天总算过去了。</div>
+<p class="meta">原文已自然，只改「拖了很长 → 拖得很长」一处；不强行升华、不新增感悟。</p>
+
+<p class="meta">署名：Luckyweave · 详见 README.md 与 references/examples.md（完整 14 组）。</p>
+</body>
+</html>

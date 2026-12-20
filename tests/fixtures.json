@@ -1,0 +1,44 @@
+{
+  "version": "1.1.0",
+  "description": "fidelity_check 与 protected_spans 的正负用例。expected_exit: 0 无差异, 1 有差异。",
+  "fidelity_check": {
+    "negative": [
+      {"id": "F-N01", "name": "改数字", "before": "共核对 27 份资料，发现 4 处漏填。", "after": "共核对 25 份资料，发现 4 处漏填。", "expected_exit": 1},
+      {"id": "F-N02", "name": "删引文", "before": "他说「今日已补齐」，随后离开。", "after": "他说随后离开。", "expected_exit": 1},
+      {"id": "F-N03", "name": "丢一律", "before": "一律禁止导出，例外需审批。", "after": "禁止导出，例外需审批。", "expected_exit": 1},
+      {"id": "F-N04", "name": "改否定", "before": "王晨尚未完成最终确认。", "after": "王晨已经完成最终确认。", "expected_exit": 1},
+      {"id": "F-N05", "name": "改范围", "before": "仅首页展示，其余隐藏。", "after": "建议首页展示，其余隐藏。", "expected_exit": 1},
+      {"id": "F-N06", "name": "加年份", "before": "本周完成核对，下周提交。", "after": "2026 年本周完成核对，下周提交。", "expected_exit": 1},
+      {"id": "F-N07", "name": "改单位", "before": "每天提醒 3 次，已合并。", "after": "每天提醒 3 天，已合并。", "expected_exit": 1},
+      {"id": "F-N08", "name": "删强度词", "before": "命中率显著提升，列表变快。", "after": "命中率提升，列表变快。", "expected_exit": 1},
+      {"id": "F-N09", "name": "范围词改动不豁免", "before": "一律禁止导出，例外需审批。", "after": "建议禁止导出，例外需审批。", "expected_exit": 1},
+      {"id": "F-N10", "name": "否定词改动不豁免", "before": "王晨尚未完成最终确认。", "after": "王晨已经完成最终确认。", "expected_exit": 1},
+      {"id": "F-N11", "name": "非套话小句删否定仍报错", "before": "所有数据均未脱敏，存在风险。", "after": "数据存在风险。", "expected_exit": 1}
+    ],
+    "positive": [
+      {"id": "F-P01", "name": "数字与非关键措辞保留", "before": "本周核对 27 份登记表，发现 4 处漏填，已于 12 月 15 日补齐。", "after": "这周核对了 27 份登记表，查出 4 处漏填，12 月 15 日已补齐。", "expected_exit": 0},
+      {"id": "F-P02", "name": "限定词移位", "before": "一律禁止导出，例外需审批。", "after": "导出一律禁止，例外要走审批。", "expected_exit": 0},
+      {"id": "F-P03", "name": "引语保留", "before": "客户说「再等等」，我们没有催。", "after": "客户说「再等等」，我们没催。", "expected_exit": 0},
+      {"id": "F-P04", "name": "责任主体保留", "before": "该项目由陈琳负责，王晨复核。", "after": "这个项目陈琳负责，王晨复核。", "expected_exit": 0},
+      {"id": "F-P05", "name": "口语化", "before": "缓存命中率从七成升到九成，列表快了不少。", "after": "缓存命中率由七成升到九成，列表加载快了不少。", "expected_exit": 0},
+      {"id": "F-P06", "name": "单位与数值保留", "before": "预算上限 800 元/月，超出即告警。", "after": "预算每月上限 800 元，超出就告警。", "expected_exit": 0},
+      {"id": "F-P07", "name": "否定保留", "before": "他把手机放兜里，不去看消息，只吹吹风。", "after": "他把手机揣兜里，不去看消息，只吹吹风。", "expected_exit": 0},
+      {"id": "F-P08", "name": "数值单位保留", "before": "这次迭代重点是稳定性，超时从 3 秒降到 800 毫秒。", "after": "这轮迭代重点是稳定性，超时由 3 秒降到 800 毫秒。", "expected_exit": 0}
+    ]
+  },
+  "protected_spans": {
+    "base": "---\ntitle: 记账\n---\n# 简易脚本\n## 功能说明\n正文一段，保持自然。\n\n预算上限：800 元/月，见 [预算表](#预算表)。\n\n| 项 | 值 |\n|---|---|\n| 上限 | 800 |\n\n```python\nbudget = 800\nprint(\"x\")\n```\n行内 `code` 与 https://example.com/a.md 原样。\n",
+    "positive": [
+      {"id": "P-P01", "name": "无变化", "after": "SAME", "expected_exit": 0},
+      {"id": "P-P02", "name": "仅改正文", "after": "正文一段，保持自然。→正文写得自然些。", "expected_exit": 0},
+      {"id": "P-P03", "name": "正文增删", "after": "REMOVE:正文一段，保持自然。", "expected_exit": 0},
+      {"id": "P-P04", "name": "标点调整", "after": "预算上限：→预算上限:", "expected_exit": 0}
+    ],
+    "negative": [
+      {"id": "P-N01", "name": "URL 被改", "after": "https://example.com/a.md→https://example.com/b.md", "expected_exit": 1},
+      {"id": "P-N02", "name": "代码块被改", "after": "budget = 800→budget = 900", "expected_exit": 1},
+      {"id": "P-N03", "name": "标题层级变", "after": "## 功能说明→### 功能说明", "expected_exit": 1},
+      {"id": "P-N04", "name": "表格行被改", "after": "| 上限 | 800 |→| 上限 | 900 |", "expected_exit": 1}
+    ]
+  }
+}

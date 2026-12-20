@@ -1,0 +1,31 @@
+name: skill-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.8", "3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 环境检查（含文档一致性）
+        run: python scripts/check_environment.py --docs
+      - name: 脚本自检
+        run: |
+          python scripts/fidelity_check.py --selftest
+          python scripts/protected_spans.py --selftest
+          python scripts/scan_patterns.py --selftest
+          python scripts/check_environment.py --selftest
+      - name: fixtures 与文档自检
+        run: python tests/doc_check.py
+      - name: 发布打包门禁
+        run: python tools/release.py --version 1.3.0 --output dist
