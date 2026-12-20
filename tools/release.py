@@ -15,9 +15,9 @@ import sys
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-EXCLUDE = {"自测记录.md"}
+EXCLUDE = {"自测记录.md", ".gitignore", ".gitattributes"}
 BAD_SUFFIX = (".pyc", ".pyo")
-BAD_DIRS = {"__pycache__", "__MACOSX"}
+BAD_DIRS = {"__pycache__", "__MACOSX", ".git"}
 BAD_FILES = {".DS_Store", "Thumbs.db"}
 
 
@@ -74,8 +74,9 @@ def main():
     # 复查包内杂质
     with zipfile.ZipFile(zip_path) as z:
         names = z.namelist()
-    bad = [n for n in names if any(d in n for d in BAD_DIRS) or n.endswith(BAD_SUFFIX)
-           or os.path.basename(n) in BAD_FILES or os.path.basename(n) in EXCLUDE]
+    bad = [n for n in names if any(seg in BAD_DIRS for seg in n.split("/"))
+           or n.endswith(BAD_SUFFIX) or os.path.basename(n) in BAD_FILES
+           or os.path.basename(n) in EXCLUDE]
     if bad:
         print("包内杂质：%s" % bad, file=sys.stderr)
         return 1
