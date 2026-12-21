@@ -2,6 +2,7 @@
 """发布打包门禁：版本一致性 → 重建 zip → 杂质检查 → SHA256SUMS。
 
 只读源码、只写输出 zip 与 SHA256SUMS。仅标准库。
+发布目录层级限制：根目录/二级目录/文件（最多 2 层），.github 等 CI 文件不进包。
 用法：python tools/release.py --version 1.3.0 [--output 目录]
 退出码：0 成功；1 检查失败；2 参数或文件错误。
 """
@@ -17,7 +18,7 @@ import zipfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 EXCLUDE = {"自测记录.md", ".gitignore", ".gitattributes"}
 BAD_SUFFIX = (".pyc", ".pyo")
-BAD_DIRS = {"__pycache__", "__MACOSX", ".git"}
+BAD_DIRS = {"__pycache__", "__MACOSX", ".git", ".github"}
 BAD_FILES = {".DS_Store", "Thumbs.db"}
 
 
@@ -79,6 +80,20 @@ def main():
            or os.path.basename(n) in EXCLUDE]
     if bad:
         print("包内杂质：%s" % bad, file=sys.stderr)
+        return 1
+
+    # 目录层级门禁：发布平台只接受 根目录/二级目录/文件（最多 2 层）。
+    # 去掉顶层 humanize-writing-pro/ 后，任何文件的目录段不得超过 1 段。
+    deep = []
+    for n in names:
+        if n.endswith("/"):
+            continue
+        parts = n.split("/")
+        rel = parts[1:] if parts and parts[0] == "humanize-writing-pro" else parts
+        if len(rel) - 1 > 1:
+            deep.append(n)
+    if deep:
+        print("目录层级超限（平台仅支持 根目录/二级目录/文件）：%s" % deep, file=sys.stderr)
         return 1
 
     digest = hashlib.sha256(open(zip_path, "rb").read()).hexdigest().upper()
