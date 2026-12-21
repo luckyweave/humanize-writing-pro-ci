@@ -47,13 +47,24 @@ python scripts/fidelity_check.py --selftest
 python tests/doc_check.py
 ```
 
+docx 文件改写的格式保真落盘（只改 OOXML `<w:t>` 文字，其余部件逐字节保留；移植自 humanizer-zh-pro，MIT）：
+
+```text
+python scripts/apply_rewrite_docx.py apply --src 原稿.docx --dst 改写版.docx --map rewrite_map.json
+python scripts/apply_rewrite_docx.py verify --src 原稿.docx --dst 改写版.docx
+python scripts/apply_rewrite_docx.py audit --src 原稿.docx --dst 改写版.docx --lang zh
+python scripts/apply_rewrite_docx.py --selftest
+```
+
+`audit --lang en` 跳过中文专属规则、按英文词级计改动率；非零退出即停止交付。脚本只写 `--dst` 指定文件。
+
 退出码：`0` 无问题；`1` 发现差异；`2` 参数或文件错误。脚本只读、离线、仅标准库；输出是线索不是判决，误报不得自动改稿。无 Python 时按第五步人工核对。详见 `references/setup-guide.md`。
 
 ## 实测与未测范围
 
-- 已测：脚本 selftest 18/18；fixtures + 文档自检 25/25；静态校验 `validate` 0 issues；preflight 0 high；golden set 机器 6/8、0 新增数字，人工复核 8/8 无事实丢失。
-- 未测：真实新会话触发率（9 条用例待实跑）；跨模型同题对照；真实用户试用；导出/渲染；检测器对照实验。
-- 这些未测项不冒充通过，详见 `evaluation/` 下基线与评测报告。
+- 已测：脚本 selftest 18/18；fixtures + 文档自检 28/28；静态校验 `validate` 0 issues；preflight 0 high；golden set 锚点保留率 96.97%（32/33）、0 新增数字、反证用例全过；离线启发式检测器对照（4 信号方向不一致，0/8 全同向）——验证「不承诺通过检测」立场。
+- 未测：真实新会话触发率（16 条用例待实跑）；跨模型同题对照；真实用户试用；导出/渲染；商业检测器对照。
+- 检测器对照只用标准库离线信号代理，非商业检测器，不给 AI 概率/人味分/过检率，不构成过检测承诺。这些未测项不冒充通过，详见 `evaluation/` 下基线与评测报告。
 
 ## 归属
 
