@@ -1,0 +1,2189 @@
+{
+  "version": "1.6.0",
+  "spec": "references/anchor-spec.md",
+  "authority": "scripts/fidelity_check.py",
+  "second_implementation": "assets/fidelity.html",
+  "description": "Python 与浏览器 JS 跨端一致性向量；expected 由 Python 权威实现生成，两端须逐条一致。",
+  "count": 54,
+  "categories": [
+    "cjk",
+    "date",
+    "fullwidth",
+    "hard",
+    "limiter",
+    "multiline",
+    "negation",
+    "norm",
+    "proper",
+    "quote",
+    "strength",
+    "unit"
+  ],
+  "vectors": [
+    {
+      "id": "XV-01",
+      "category": "cjk",
+      "description": "中文基础改写-保留数字",
+      "before": "本周核对 27 份登记表，发现 4 处漏填。",
+      "after": "这周核对了 27 份登记表，查出 4 处漏填。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "27 份",
+            "4 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "27 份",
+            "4 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-02",
+      "category": "cjk",
+      "description": "中文语序调整-保留限定与否定",
+      "before": "一律禁止导出，例外需审批。",
+      "after": "导出一律禁止，例外要走审批。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "一律"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "一律"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-03",
+      "category": "cjk",
+      "description": "同义口语改写-否定归一",
+      "before": "客户说「再等等」，我们没有催。",
+      "after": "客户说「再等等」，我们没催。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「再等等」"
+          ],
+          "negation": [
+            "没"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「再等等」"
+          ],
+          "negation": [
+            "没"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-04",
+      "category": "cjk",
+      "description": "同义限定词归一",
+      "before": "陈琳每周检查 2 次，我仅在首次提交前复核。",
+      "after": "陈琳每周查 2 次，我只在首次提交前复核。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "2 次"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "只"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "2 次"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "只"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-05",
+      "category": "cjk",
+      "description": "纯中文无锚点",
+      "before": "春风吹过巷口，摊子收得很早。",
+      "after": "巷口的风还在吹，摊子早收了。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-06",
+      "category": "cjk",
+      "description": "中文数字不作归一",
+      "before": "预算上限三天，3 天内不追加。",
+      "after": "预算上限三天，3 天内不追加。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "3 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "不"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "3 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "不"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-07",
+      "category": "fullwidth",
+      "description": "全角数字保留",
+      "before": "共核对 １２３ 份资料，发现 ４ 处漏填。",
+      "after": "共核对 １２３ 份资料，发现 ４ 处漏填。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "１２３ 份",
+            "４ 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "１２３ 份",
+            "４ 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-08",
+      "category": "fullwidth",
+      "description": "全角改半角视为差异",
+      "before": "共核对 １２３ 份资料。",
+      "after": "共核对 123 份资料。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "１２３ 份"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "123 份"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "１２３ 份"
+          ]
+        },
+        "added": {
+          "number": [
+            "123 份"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-09",
+      "category": "fullwidth",
+      "description": "全角百分号保留",
+      "before": "命中率提升 11％。",
+      "after": "命中率提升 11％。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "11％"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "11％"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-10",
+      "category": "fullwidth",
+      "description": "全角与半角百分号差异",
+      "before": "命中率提升 11％。",
+      "after": "命中率提升 11%。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "11％"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "11%"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "11％"
+          ]
+        },
+        "added": {
+          "number": [
+            "11%"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-11",
+      "category": "unit",
+      "description": "单位变更-天改次",
+      "before": "每天提醒 3 次，已合并。",
+      "after": "每天提醒 3 天，已合并。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "3 次"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "3 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "3 次"
+          ]
+        },
+        "added": {
+          "number": [
+            "3 天"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-12",
+      "category": "unit",
+      "description": "单位保留-毫秒与秒",
+      "before": "超时从 3 秒降到 800 毫秒。",
+      "after": "超时由 3 秒降到 800 毫秒。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "3 秒",
+            "800 毫秒"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "3 秒",
+            "800 毫秒"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-13",
+      "category": "unit",
+      "description": "单位大小写不敏感",
+      "before": "峰值 12KB，上限 1GB。",
+      "after": "峰值 12kb，上限 1gb。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "12KB",
+            "1GB"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "12kb",
+            "1gb"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "12KB",
+            "1GB"
+          ]
+        },
+        "added": {
+          "number": [
+            "12kb",
+            "1gb"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-14",
+      "category": "unit",
+      "description": "无空格单位保留",
+      "before": "预算上限 800元，超出即告警。",
+      "after": "预算每月上限 800元，超出就告警。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "800元"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "800元"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-15",
+      "category": "unit",
+      "description": "数字被篡改",
+      "before": "共核对 27 份资料，发现 4 处漏填。",
+      "after": "共核对 25 份资料，发现 4 处漏填。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "27 份",
+            "4 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "25 份",
+            "4 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "27 份"
+          ]
+        },
+        "added": {
+          "number": [
+            "25 份"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-16",
+      "category": "quote",
+      "description": "直角引号保留",
+      "before": "他说「今日已补齐」，随后离开。",
+      "after": "他说「今日已补齐」，随后离开。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-17",
+      "category": "quote",
+      "description": "直角引号删除",
+      "before": "他说「今日已补齐」，随后离开。",
+      "after": "他说随后离开。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "quote": [
+            "「今日已补齐」"
+          ]
+        },
+        "added": {
+          "quote": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-18",
+      "category": "quote",
+      "description": "弯引号保留",
+      "before": "她说“明天再定”，没有明确答复。",
+      "after": "她说“明天再定”，没有明确答复。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "“明天再定”"
+          ],
+          "negation": [
+            "没"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "“明天再定”"
+          ],
+          "negation": [
+            "没"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-19",
+      "category": "quote",
+      "description": "英文双引号保留",
+      "before": "备注写 \"today\"，随后归档。",
+      "after": "备注写 \"today\"，随后归档。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "\"today\""
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "\"today\""
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-20",
+      "category": "quote",
+      "description": "引号样式变更视为差异",
+      "before": "他说「今日已补齐」。",
+      "after": "他说“今日已补齐”。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "“今日已补齐”"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "quote": [
+            "「今日已补齐」"
+          ]
+        },
+        "added": {
+          "quote": [
+            "“今日已补齐”"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-21",
+      "category": "quote",
+      "description": "双角引号与书名号",
+      "before": "见『附录』与《规范》。",
+      "after": "见『附录』与《规范》。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "『附录』"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "《规范》"
+          ]
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "『附录』"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "《规范》"
+          ]
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-22",
+      "category": "multiline",
+      "description": "跨行引语保留",
+      "before": "他说「今日\n已补齐」，随后离开。",
+      "after": "他说「今日\n已补齐」，随后离开。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日\n已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日\n已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-23",
+      "category": "multiline",
+      "description": "跨行引语删除",
+      "before": "他说「今日\n已补齐」，随后离开。",
+      "after": "他说随后离开。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「今日\n已补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "quote": [
+            "「今日\n已补齐」"
+          ]
+        },
+        "added": {
+          "quote": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-24",
+      "category": "multiline",
+      "description": "换行事实清单改写为句号",
+      "before": "核对项：\n27 份资料\n4 处漏填",
+      "after": "核对 27 份资料，4 处漏填。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "27 份",
+            "4 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "27 份",
+            "4 处"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-25",
+      "category": "multiline",
+      "description": "CRLF 换行保留",
+      "before": "他说「已\n补齐」，随后离开。\r\n",
+      "after": "他说「已\n补齐」，随后离开。\r\n",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「已\n补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「已\n补齐」"
+          ],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-26",
+      "category": "negation",
+      "description": "否定词删除-实质",
+      "before": "王晨尚未完成最终确认。",
+      "after": "王晨已经完成最终确认。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "尚未"
+          ],
+          "limiter": [],
+          "strength": [
+            "未"
+          ],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [
+            "已经"
+          ],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "negation": [
+            "尚未"
+          ],
+          "strength": [
+            "未"
+          ]
+        },
+        "added": {
+          "negation": [],
+          "strength": [
+            "已经"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-27",
+      "category": "negation",
+      "description": "单字否定排除构词",
+      "before": "不但没有延期，反而提前了。",
+      "after": "不但没延期，反而提前了。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "没"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "没"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-28",
+      "category": "negation",
+      "description": "无法与没法归一",
+      "before": "系统无法导出报表。",
+      "after": "系统没法导出报表。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "没法"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "没法"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-29",
+      "category": "negation",
+      "description": "否定新增",
+      "before": "系统可以导出报表。",
+      "after": "系统无法导出报表。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "没法"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "negation": []
+        },
+        "added": {
+          "negation": [
+            "没法"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-30",
+      "category": "negation",
+      "description": "非套话删否定不豁免",
+      "before": "所有数据均未脱敏，存在风险。",
+      "after": "数据存在风险。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "未"
+          ],
+          "limiter": [
+            "全体"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "negation": [
+            "未"
+          ],
+          "limiter": [
+            "全体"
+          ]
+        },
+        "added": {
+          "negation": [],
+          "limiter": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-31",
+      "category": "negation",
+      "description": "套话删否定豁免",
+      "before": "如有任何问题，欢迎随时联系我们。",
+      "after": "有问题欢迎联系。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "全体"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": [
+          {
+            "dim": "limiter",
+            "values": [
+              "全体"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "XV-32",
+      "category": "limiter",
+      "description": "一律改建议",
+      "before": "一律禁止导出，例外需审批。",
+      "after": "建议禁止导出，例外需审批。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "一律"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "limiter": [
+            "一律"
+          ]
+        },
+        "added": {
+          "limiter": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-33",
+      "category": "limiter",
+      "description": "所有与任何归一",
+      "before": "所有条目均已核对，任何例外需报备。",
+      "after": "任何条目均已核对，所有例外需报备。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "全体",
+            "全体"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "全体",
+            "全体"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-34",
+      "category": "limiter",
+      "description": "仅与只归一",
+      "before": "仅首页展示，其余隐藏。",
+      "after": "只首页展示，其余隐藏。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "只"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "只"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-35",
+      "category": "limiter",
+      "description": "至少被删",
+      "before": "至少 3 个工作日完成复核。",
+      "after": "3 个工作日完成复核。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "3 个"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "至少"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "3 个"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "limiter": [
+            "至少"
+          ]
+        },
+        "added": {
+          "limiter": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-36",
+      "category": "limiter",
+      "description": "套话删限定豁免",
+      "before": "如有任何问题，欢迎随时联系我们。",
+      "after": "有问题欢迎联系。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [
+            "全体"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": [
+          {
+            "dim": "limiter",
+            "values": [
+              "全体"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "XV-37",
+      "category": "strength",
+      "description": "显著改有所",
+      "before": "命中率显著提升，列表变快。",
+      "after": "命中率有所提升，列表变快。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [
+            "显著"
+          ],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [
+            "有所"
+          ],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "strength": [
+            "显著"
+          ]
+        },
+        "added": {
+          "strength": [
+            "有所"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-38",
+      "category": "strength",
+      "description": "尚未与未仅强度归一否定仍报差",
+      "before": "他尚未确认，计划本周五提交。",
+      "after": "他未确认，计划本周五提交。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "尚未"
+          ],
+          "limiter": [],
+          "strength": [
+            "未"
+          ],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [
+            "未"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "negation": [
+            "尚未"
+          ],
+          "strength": [
+            "未"
+          ]
+        },
+        "added": {
+          "negation": [
+            "未"
+          ],
+          "strength": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-39",
+      "category": "strength",
+      "description": "完整与彻底切换",
+      "before": "已完成彻底清理。",
+      "after": "已完成全面清理。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [
+            "彻底"
+          ],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "strength": [
+            "彻底"
+          ]
+        },
+        "added": {
+          "strength": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-40",
+      "category": "strength",
+      "description": "套话删强度豁免",
+      "before": "我们已经进行了认真的研究和讨论，结论如下。",
+      "after": "我们认真讨论了，结论如下。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [
+            "已经"
+          ],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": [
+          {
+            "dim": "strength",
+            "values": [
+              "已经"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "XV-41",
+      "category": "date",
+      "description": "ISO 日期保留",
+      "before": "报告于 2026-12-25 发布。",
+      "after": "报告在 2026-12-25 发布。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "2026",
+            "12",
+            "25 "
+          ],
+          "date": [
+            "2026-12-25"
+          ],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "2026",
+            "12",
+            "25 "
+          ],
+          "date": [
+            "2026-12-25"
+          ],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-42",
+      "category": "date",
+      "description": "ISO 日期篡改",
+      "before": "报告于 2026-12-25 发布。",
+      "after": "报告于 2026-12-26 发布。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "2026",
+            "12",
+            "25 "
+          ],
+          "date": [
+            "2026-12-25"
+          ],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "2026",
+            "12",
+            "26 "
+          ],
+          "date": [
+            "2026-12-26"
+          ],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "25 "
+          ],
+          "date": [
+            "2026-12-25"
+          ]
+        },
+        "added": {
+          "number": [
+            "26 "
+          ],
+          "date": [
+            "2026-12-26"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-43",
+      "category": "date",
+      "description": "中文年月日保留",
+      "before": "2026年12月25日完成归档。",
+      "after": "2026年12月25日归档完成。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "2026年",
+            "12月",
+            "25日"
+          ],
+          "date": [
+            "2026年12月25日"
+          ],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "2026年",
+            "12月",
+            "25日"
+          ],
+          "date": [
+            "2026年12月25日"
+          ],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-44",
+      "category": "date",
+      "description": "年份新增",
+      "before": "本周完成核对，下周提交。",
+      "after": "2026 年本周完成核对，下周提交。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "2026 年"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": []
+        },
+        "added": {
+          "number": [
+            "2026 年"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-45",
+      "category": "date",
+      "description": "月份格式不归一",
+      "before": "12月与3月分别复核。",
+      "after": "12月份与3月份分别复核。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "12月",
+            "3月"
+          ],
+          "date": [
+            "12月",
+            "3月"
+          ],
+          "quote": [],
+          "negation": [
+            "别"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "12月",
+            "3月"
+          ],
+          "date": [
+            "12月份",
+            "3月份"
+          ],
+          "quote": [],
+          "negation": [
+            "别"
+          ],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "date": [
+            "12月",
+            "3月"
+          ]
+        },
+        "added": {
+          "date": [
+            "12月份",
+            "3月份"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-46",
+      "category": "proper",
+      "description": "书名号保留",
+      "before": "详见《写作原则》与《改写规则》。",
+      "after": "详见《写作原则》与《改写规则》。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "《写作原则》",
+            "《改写规则》"
+          ]
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "《写作原则》",
+            "《改写规则》"
+          ]
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-47",
+      "category": "proper",
+      "description": "英文大写串保留",
+      "before": "使用 OKR 管理，OKR 与 GPTZero 均需核对。",
+      "after": "用 OKR 管理，OKR 与 GPTZero 均需核对。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "OKR",
+            "OKR",
+            "GPTZero"
+          ]
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "OKR",
+            "OKR",
+            "GPTZero"
+          ]
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-48",
+      "category": "proper",
+      "description": "中文紧邻英文不抽",
+      "before": "使用OKR管理，中文ABC中文。",
+      "after": "用OKR管理，中文ABC中文。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-49",
+      "category": "proper",
+      "description": "书名号删除",
+      "before": "详见《写作原则》。",
+      "after": "详见相关文档。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": [
+            "《写作原则》"
+          ]
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "proper": [
+            "《写作原则》"
+          ]
+        },
+        "added": {
+          "proper": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-50",
+      "category": "hard",
+      "description": "硬锚点永不豁免-套话小句数字",
+      "before": "总的来说，27 份资料已核对。",
+      "after": "资料已核对。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "27 份"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "27 份"
+          ]
+        },
+        "added": {
+          "number": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-51",
+      "category": "hard",
+      "description": "硬锚点永不豁免-套话小句引语",
+      "before": "他说「一律禁止」，总的来说随后离开。",
+      "after": "他说随后离开。",
+      "expected": {
+        "before_extract": {
+          "number": [],
+          "date": [],
+          "quote": [
+            "「一律禁止」"
+          ],
+          "negation": [],
+          "limiter": [
+            "一律"
+          ],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "quote": [
+            "「一律禁止」"
+          ],
+          "limiter": [
+            "一律"
+          ]
+        },
+        "added": {
+          "quote": [],
+          "limiter": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-52",
+      "category": "norm",
+      "description": "3天与3 天空白不归一",
+      "before": "限时 3天 完成。",
+      "after": "限时 3 天 完成。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "3天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "3 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "3天"
+          ]
+        },
+        "added": {
+          "number": [
+            "3 天"
+          ]
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-53",
+      "category": "norm",
+      "description": "3 天与三天不归一",
+      "before": "限时 3 天完成。",
+      "after": "限时三天完成。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "3 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": false,
+        "missing": {
+          "number": [
+            "3 天"
+          ]
+        },
+        "added": {
+          "number": []
+        },
+        "exempted": []
+      }
+    },
+    {
+      "id": "XV-54",
+      "category": "norm",
+      "description": "多锚点组合改写",
+      "before": "2019—2023 年，1,234 家企业，短期借款增加约 11%，应付账款周期延长 8 天。",
+      "after": "研究使用 2019—2023 年 1,234 家企业的面板数据；入驻后短期借款增加约 11%，应付账款周期延长 8 天。",
+      "expected": {
+        "before_extract": {
+          "number": [
+            "2019",
+            "2023 年",
+            "1",
+            "234 ",
+            "11%",
+            "8 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "after_extract": {
+          "number": [
+            "2019",
+            "2023 年",
+            "1",
+            "234 ",
+            "11%",
+            "8 天"
+          ],
+          "date": [],
+          "quote": [],
+          "negation": [],
+          "limiter": [],
+          "strength": [],
+          "proper": []
+        },
+        "ok": true,
+        "missing": {},
+        "added": {},
+        "exempted": []
+      }
+    }
+  ]
+}

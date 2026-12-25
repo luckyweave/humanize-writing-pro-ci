@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事实锚点核验 · 浏览器离线第二实现</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2430; --muted:#616b7a; --line:#e2e6ec;
+          --ok:#1a7f4b; --bad:#b42318; --warn:#b54708; --keep:#0b6ea8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--ink);
+         font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1180px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  textarea { width:100%; min-height:190px; padding:10px 12px; border:1px solid var(--line);
+             border-radius:8px; font:14px/1.7 inherit; resize:vertical; background:#fcfdff; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  button { border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px;
+           border-radius:7px; cursor:pointer; font:inherit; font-weight:600; }
+  button.primary { background:#1f2430; color:#fff; border-color:#1f2430; }
+  button:hover { opacity:.86; }
+  .metrics { display:flex; gap:18px; flex-wrap:wrap; margin:6px 0 10px; }
+  .metric { background:#f4f6f9; border:1px solid var(--line); border-radius:8px; padding:8px 14px; }
+  .metric b { display:block; font-size:20px; line-height:1.3; }
+  .metric span { color:var(--muted); font-size:12px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); } .keep { color:var(--keep); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { border-bottom:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#f4f6f9; font-weight:600; }
+  code { background:#f2f4f7; padding:1px 4px; border-radius:4px; font-family:ui-monospace,Consolas,monospace; }
+  .boundary { color:var(--muted); font-size:12px; border-left:3px solid var(--line); padding-left:10px; margin-top:12px; }
+  .preview { border:1px solid var(--line); border-radius:8px; padding:10px 12px; white-space:pre-wrap;
+             word-break:break-word; background:#fcfdff; min-height:80px; }
+  mark.miss { background:#fee4e2; color:#912018; }
+  mark.add { background:#ffedd5; color:#93370d; }
+  mark.keep { background:#d1fadf; color:#05603a; }
+  .tag { display:inline-block; padding:1px 6px; border-radius:4px; font-size:12px; font-weight:600; }
+  .tag.miss { background:#fee4e2; color:#912018; }
+  .tag.add { background:#ffedd5; color:#93370d; }
+  .tag.ex { background:#e0f2fe; color:#075985; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } body { padding:12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>事实锚点核验 · 浏览器离线第二实现</h1>
+  <p class="sub">与 <code>scripts/fidelity_check.py</code> 同口径（见 <code>references/anchor-spec.md</code>）。纯本地计算，不联网、不上传文本。</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="before">原文（before）</label><textarea id="before" placeholder="粘贴原文..."></textarea></div>
+      <div><label for="after">改写稿（after）</label><textarea id="after" placeholder="粘贴改写稿..."></textarea></div>
+    </div>
+    <div class="bar">
+      <button class="primary" id="run">核验</button>
+      <button id="sample1">示例：篡改数字</button>
+      <button id="sample2">示例：删引文</button>
+      <button id="sample3">示例：套话豁免</button>
+      <button id="exportMd">导出 Markdown</button>
+      <button id="exportJson">导出 JSON</button>
+    </div>
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="metrics" id="metrics"></div>
+    <div id="diffTable"></div>
+    <p class="boundary" id="boundary"></p>
+  </div>
+
+  <div class="card" id="previewCard" hidden>
+    <div class="grid">
+      <div><label>原文高亮</label><div class="preview" id="previewBefore"></div></div>
+      <div><label>改写稿高亮</label><div class="preview" id="previewAfter"></div></div>
+    </div>
+    <p class="boundary">红色=原文缺失锚点；橙色=改写稿新增锚点；绿色=双端保留锚点。高亮仅作定位，完整差异见上表。</p>
+  </div>
+</div>
+
+<script id="anchor-engine">
+/* 与 scripts/fidelity_check.py 同口径的第二实现。
+   抽取顺序、词典、正则、同义表、套话表、豁免条件与 Python 逐项对齐。
+   跨端一致性由 tests/cross_impl_vectors.json + tests/cross_impl_check.py 验证。 */
+(function (root) {
+  "use strict";
+
+  var DIMS = ["number", "date", "quote", "negation", "limiter", "strength", "proper"];
+  var DIM_LABEL = {
+    number: "数字（含单位）", date: "日期/年份/月份", quote: "引号内直接引语",
+    negation: "否定词", limiter: "范围与限定词", strength: "判断强度词", proper: "专名/机构名"
+  };
+  var UNITS = ["毫秒", "小时", "分钟", "公里", "％", "元", "份", "处", "次", "天", "周", "月",
+    "年", "日", "个", "人", "项", "条", "万", "亿", "千", "百", "米", "章", "页",
+    "秒", "块", "台", "次", "倍", "成", "kb", "mb", "gb", "ms", "%"];
+  var UNIT_RE = UNITS.slice().sort(function (a, b) { return b.length - a.length; })
+    .map(function (u) { return u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+
+  var NEG_EXCLUDE_NEXT = new Set(Array.from("但仅只而过而管如然怕徒必断常"));
+  var NEG_WORDS = ["不是", "没有", "并未", "尚未", "从不", "绝不", "不再", "不会", "不能", "不可",
+    "无需", "无法", "没法", "未曾", "不予", "不准", "不得", "不用", "不是", "没", "不", "未",
+    "无", "别", "非"];
+  var LIMITERS = ["一律", "所有", "任何", "仅", "至少", "唯一", "部分", "多数", "截至", "目前", "计划中"];
+  var STRENGTH = ["彻底", "完全", "必然", "已经", "尚未", "显著", "明显", "有所", "较为"];
+  var SOFT_DIMS = new Set(["negation", "limiter", "strength"]);
+  var BOILERPLATE_RE = /总的来说|总体而言|毋庸置疑|众所周知|毫无疑问|需要说明的是|不难看出|综上所述|一句话总结|换句话说|更多信息|欢迎随时|如有任何问题|如有疑问|欢迎联系|希望这些|能帮到|供参考|祝好|感谢.*支持|谢谢|反复沟通|多次讨论|认真.*研究|深入的讨论|进行了.*讨论|进行了.*研究|总体来说|由此可见|事实上/g;
+
+  var NUM_RE = new RegExp("(?<![\\p{Nd}.])[\\p{Nd}]+(?:\\.[\\p{Nd}]+)?\\s*(?:" + UNIT_RE + ")?", "giu");
+  var DATE_RE = new RegExp("\\p{Nd}{4}[-/]\\p{Nd}{1,2}[-/]\\p{Nd}{1,2}|\\p{Nd}{4}年\\p{Nd}{1,2}月\\p{Nd}{1,2}日|\\p{Nd}{4}年|\\p{Nd}{1,2}月\\p{Nd}{1,2}日|\\p{Nd}{1,2}月份?", "gu");
+  var QUOTE_RE = /「[^」]+」|『[^』]+』|"[^"]+"|“[^”]+”|'[^']+'|‘[^’]+’/g;
+  var BOOK_RE = /《[^》]+》/g;
+  var PROPER_RE = /(?<![\p{L}\p{N}_])[A-Z][A-Za-z0-9]{1,}(?![\p{L}\p{N}_])/gu;
+
+  var BOUNDARY = "线索不是判决：仅比对可机器判定的锚点；同义改写或合理换算可能误报，" +
+    "归因、作者立场、比较对象等仍需人工按第五步核对。脚本不自动改稿。" +
+    "语境豁免只对否定/限定/强度三类软锚点生效，且仅在评价/礼貌/过程性套话小句中、" +
+    "该小句不含任何硬锚点时豁免；数字、日期、引语、专名硬锚点永不豁免。" +
+    "所有豁免逐条记入 exempted 字段，供人工复核。";
+
+  var CLAUSE_CHARS = new Set(Array.from("，,。；;：:！!？?\n"));
+
+  function clauseOf(text, start, end) {
+    var left = start;
+    while (left > 0 && !CLAUSE_CHARS.has(text[left - 1])) left--;
+    var right = end;
+    while (right < text.length && !CLAUSE_CHARS.has(text[right])) right++;
+    return text.slice(left, right).trim();
+  }
+
+  function span(text, start, end, dim, canonical) {
+    var v = (canonical === undefined || canonical === null) ? text.slice(start, end) : canonical;
+    return {
+      value: v,
+      dim: dim,
+      context: text.slice(Math.max(0, start - 12), Math.min(text.length, end + 12)),
+      clause: clauseOf(text, start, end)
+    };
+  }
+
+  function findAll(text, re) {
+    var out = [], m;
+    re.lastIndex = 0;
+    while ((m = re.exec(text)) !== null) {
+      out.push({ start: m.index, end: m.index + m[0].length, raw: m[0] });
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    return out;
+  }
+
+  function extract(text) {
+    var found = {};
+    DIMS.forEach(function (d) { found[d] = []; });
+    var textStr = String(text == null ? "" : text);
+
+    findAll(textStr, NUM_RE).forEach(function (m) {
+      found.number.push(span(textStr, m.start, m.end, "number"));
+    });
+    findAll(textStr, DATE_RE).forEach(function (m) {
+      found.date.push(span(textStr, m.start, m.end, "date"));
+    });
+    findAll(textStr, QUOTE_RE).forEach(function (m) {
+      found.quote.push(span(textStr, m.start, m.end, "quote"));
+    });
+
+    var negAlias = { "没有": "没", "不是": "不", "无法": "没法", "没法": "没法",
+      "没": "没", "不": "不", "未": "未", "无": "无" };
+    var negClaimed = new Set();
+    NEG_WORDS.forEach(function (w) {
+      var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      findAll(textStr, re).forEach(function (m) {
+        var i;
+        for (i = m.start; i < m.end; i++) if (negClaimed.has(i)) return;
+        if (w.length === 1 && m.end < textStr.length && NEG_EXCLUDE_NEXT.has(textStr[m.end])) return;
+        for (i = m.start; i < m.end; i++) negClaimed.add(i);
+        found.negation.push(span(textStr, m.start, m.end, "negation", negAlias[w]));
+      });
+    });
+
+    var limAlias = { "任何": "全体", "所有": "全体", "仅": "只", "只": "只", "一律": "一律" };
+    var limClaimed = new Set();
+    LIMITERS.concat(["只"]).forEach(function (w) {
+      var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      findAll(textStr, re).forEach(function (m) {
+        var i;
+        for (i = m.start; i < m.end; i++) if (limClaimed.has(i)) return;
+        for (i = m.start; i < m.end; i++) limClaimed.add(i);
+        found.limiter.push(span(textStr, m.start, m.end, "limiter", limAlias[w]));
+      });
+    });
+
+    var strAlias = { "尚未": "未", "未": "未" };
+    var strClaimed = new Set();
+    STRENGTH.forEach(function (w) {
+      var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      findAll(textStr, re).forEach(function (m) {
+        var i;
+        for (i = m.start; i < m.end; i++) if (strClaimed.has(i)) return;
+        for (i = m.start; i < m.end; i++) strClaimed.add(i);
+        found.strength.push(span(textStr, m.start, m.end, "strength", strAlias[w]));
+      });
+    });
+
+    findAll(textStr, BOOK_RE).forEach(function (m) {
+      found.proper.push(span(textStr, m.start, m.end, "proper"));
+    });
+    findAll(textStr, PROPER_RE).forEach(function (m) {
+      found.proper.push(span(textStr, m.start, m.end, "proper"));
+    });
+    return found;
+  }
+
+  function counterValues(spans) {
+    var m = new Map();
+    spans.forEach(function (s) { m.set(s.value, (m.get(s.value) || 0) + 1); });
+    return m;
+  }
+
+  function subtractKeys(ca, cb) {
+    var out = [];
+    ca.forEach(function (count, k) {
+      var left = count - (cb.get(k) || 0);
+      for (var i = 0; i < left; i++) out.push(k);
+    });
+    return out;
+  }
+
+  function softExempt(spans, before, after) {
+    var clauses = spans.map(function (s) { return s.clause; });
+    for (var i = 0; i < clauses.length; i++) {
+      BOILERPLATE_RE.lastIndex = 0;
+      if (!BOILERPLATE_RE.test(clauses[i])) return null;
+    }
+    var reasons = [];
+    var afterFlat = after.replace(/\s+/g, "");
+    for (var j = 0; j < spans.length; j++) {
+      var s = spans[j], clause = s.clause;
+      var core = clause.split(s.value).join("").replace(/[，,。；;：:！!？? \t]/g, "").replace(/\s+/g, "");
+      if (core && afterFlat.indexOf(core) !== -1) return null;
+      reasons.push({ clause: clause, value: s.value });
+    }
+    return { dim: spans[0].dim, values: spans.map(function (s) { return s.value; }),
+      reason: "套话小句在改写中被删除或同义替换，无信息增量", details: reasons };
+  }
+
+  function compare(before, after) {
+    var b = String(before == null ? "" : before);
+    var a = String(after == null ? "" : after);
+    var ea = extract(b), eb = extract(a);
+    var report = {}, exempted = [];
+    DIMS.forEach(function (d) {
+      var ca = counterValues(ea[d]), cb = counterValues(eb[d]);
+      var missing = subtractKeys(ca, cb), added = subtractKeys(cb, ca);
+      var keptMissing = [];
+      missing.forEach(function (v) {
+        var spans = ea[d].filter(function (s) { return s.value === v; });
+        if (SOFT_DIMS.has(d)) {
+          var ex = softExempt(spans, b, a);
+          if (ex && added.length === 0) { exempted.push(ex); return; }
+        }
+        keptMissing.push(v);
+      });
+      if (keptMissing.length || added.length) {
+        report[d] = {
+          label: DIM_LABEL[d],
+          missing: keptMissing.map(function (v) { return ea[d].filter(function (s) { return s.value === v; })[0]; }),
+          added: added.map(function (v) { return eb[d].filter(function (s) { return s.value === v; })[0]; })
+        };
+      }
+    });
+    return {
+      ok: Object.keys(report).length === 0,
+      dimensions: report,
+      exempted: exempted,
+      summary: {
+        missing: Object.keys(report).reduce(function (n, d) { return n + report[d].missing.length; }, 0),
+        added: Object.keys(report).reduce(function (n, d) { return n + report[d].added.length; }, 0),
+        exempted: exempted.reduce(function (n, e) { return n + e.values.length; }, 0)
+      },
+      boundary: BOUNDARY
+    };
+  }
+
+  var Engine = { DIMS: DIMS, DIM_LABEL: DIM_LABEL, BOUNDARY: BOUNDARY,
+    extract: extract, compare: compare };
+  root.AnchorEngine = Engine;
+  if (typeof module !== "undefined" && module.exports) module.exports = Engine;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var E = window.AnchorEngine;
+  var beforeEl = document.getElementById("before");
+  var afterEl = document.getElementById("after");
+  var lastResult = null;
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlight(text, valuesByClass) {
+    var pairs = [];
+    Object.keys(valuesByClass).forEach(function (cls) {
+      valuesByClass[cls].forEach(function (v) { if (v) pairs.push({ v: v, cls: cls }); });
+    });
+    pairs.sort(function (a, b) { return b.v.length - a.v.length; });
+    var out = esc(text);
+    // 在转义后的文本上替换，避免破坏实体
+    pairs.forEach(function (p) {
+      var ev = esc(p.v);
+      var re = new RegExp(ev.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      out = out.replace(re, function (m) {
+        return /^<mark/.test(m) ? m : '<mark class="' + p.cls + '">' + m + "</mark>";
+      });
+    });
+    return out;
+  }
+
+  function render() {
+    var before = beforeEl.value, after = afterEl.value;
+    var r = E.compare(before, after);
+    lastResult = { before: before, after: after, result: r };
+    var ea = E.extract(before), eb = E.extract(after);
+    var totalBefore = E.DIMS.reduce(function (n, d) { return n + ea[d].length; }, 0);
+    var missing = r.summary.missing, added = r.summary.added;
+    var ratio = totalBefore ? Math.max(0, Math.round((1 - missing / totalBefore) * 1000) / 10) : 100;
+
+    document.getElementById("resultCard").hidden = false;
+    document.getElementById("metrics").innerHTML =
+      '<div class="metric"><b class="' + (r.ok ? "ok" : "bad") + '">' + (r.ok ? "通过" : "发现差异") + '</b><span>机器判定</span></div>' +
+      '<div class="metric"><b>' + ratio + '%</b><span>原文锚点保留率（' + (totalBefore - missing) + '/' + totalBefore + '）</span></div>' +
+      '<div class="metric"><b class="bad">' + missing + '</b><span>缺失</span></div>' +
+      '<div class="metric"><b class="warn">' + added + '</b><span>新增</span></div>' +
+      '<div class="metric"><b class="keep">' + r.summary.exempted + '</b><span>语境豁免（需人工复核）</span></div>';
+
+    var rows = [];
+    E.DIMS.forEach(function (d) {
+      var v = r.dimensions[d];
+      if (!v) return;
+      v.missing.forEach(function (s) {
+        rows.push('<tr><td>' + esc(v.label) + '</td><td><span class="tag miss">缺失</span></td><td><code>' +
+          esc(s.value) + '</code></td><td>…' + esc(s.context.trim()) + '…</td></tr>');
+      });
+      v.added.forEach(function (s) {
+        rows.push('<tr><td>' + esc(v.label) + '</td><td><span class="tag add">新增</span></td><td><code>' +
+          esc(s.value) + '</code></td><td>…' + esc(s.context.trim()) + '…</td></tr>');
+      });
+    });
+    r.exempted.forEach(function (e) {
+      rows.push('<tr><td>' + esc(E.DIM_LABEL[e.dim]) + '</td><td><span class="tag ex">豁免</span></td><td><code>' +
+        esc(e.values.join(" / ")) + '</code></td><td>' + esc(e.reason) + '</td></tr>');
+    });
+    document.getElementById("diffTable").innerHTML = rows.length
+      ? '<table><thead><tr><th>维度</th><th>类型</th><th>锚点</th><th>上下文 / 说明</th></tr></thead><tbody>' +
+        rows.join("") + '</tbody></table>'
+      : '<p class="ok">未发现可机器判定的事实锚点缺失或新增。</p>';
+    document.getElementById("boundary").textContent = r.boundary;
+
+    var missVals = [], addVals = [], keepVals = [];
+    E.DIMS.forEach(function (d) {
+      var dim = r.dimensions[d];
+      if (dim) {
+        missVals = missVals.concat(dim.missing.map(function (s) { return s.value; }));
+        addVals = addVals.concat(dim.added.map(function (s) { return s.value; }));
+      }
+      ea[d].forEach(function (s) { if (addVals.indexOf(s.value) === -1 && missVals.indexOf(s.value) === -1) keepVals.push(s.value); });
+    });
+    document.getElementById("previewCard").hidden = false;
+    document.getElementById("previewBefore").innerHTML = highlight(before, { miss: missVals, keep: keepVals });
+    document.getElementById("previewAfter").innerHTML = highlight(after, { add: addVals, keep: keepVals });
+  }
+
+  function setSample(before, after) { beforeEl.value = before; afterEl.value = after; render(); }
+
+  document.getElementById("run").addEventListener("click", render);
+  document.getElementById("sample1").addEventListener("click", function () {
+    setSample("共核对 27 份资料，发现 4 处漏填。", "共核对 25 份资料，发现 4 处漏填。");
+  });
+  document.getElementById("sample2").addEventListener("click", function () {
+    setSample("他说「今日已补齐」，随后离开。", "他说随后离开。");
+  });
+  document.getElementById("sample3").addEventListener("click", function () {
+    setSample("如有任何问题，欢迎随时联系我们。", "有问题欢迎联系。");
+  });
+
+  function download(name, content, type) {
+    var blob = new Blob([content], { type: type });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  document.getElementById("exportJson").addEventListener("click", function () {
+    if (!lastResult) return;
+    download("anchor-report.json", JSON.stringify(lastResult.result, null, 2), "application/json;charset=utf-8");
+  });
+  document.getElementById("exportMd").addEventListener("click", function () {
+    if (!lastResult) return;
+    var r = lastResult.result, lines = ["# 事实锚点核验报告", "", "机器判定：" + (r.ok ? "通过" : "发现差异"), ""];
+    E.DIMS.forEach(function (d) {
+      var v = r.dimensions[d]; if (!v) return;
+      lines.push("## " + v.label);
+      v.missing.forEach(function (s) { lines.push("- 缺失 `" + s.value + "` …" + s.context.trim() + "…"); });
+      v.added.forEach(function (s) { lines.push("- 新增 `" + s.value + "` …" + s.context.trim() + "…"); });
+      lines.push("");
+    });
+    r.exempted.forEach(function (e) { lines.push("- 豁免 [" + e.dim + "] " + e.values.join(" / ") + "：" + e.reason); });
+    lines.push("", "> " + r.boundary);
+    download("anchor-report.md", lines.join("\n"), "text/markdown;charset=utf-8");
+  });
+})();
+</script>
+</body>
+</html>

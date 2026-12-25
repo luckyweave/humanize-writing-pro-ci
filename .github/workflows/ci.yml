@@ -42,7 +42,14 @@ jobs:
           python scripts/scan_patterns.py --selftest
           python scripts/check_environment.py --selftest
           python scripts/apply_rewrite_docx.py --selftest
-      - name: fixtures 与文档自检
+          python scripts/claims_check.py --selftest
+      - name: 声明台账校验
+        run: python scripts/claims_check.py
+      - name: fixtures、锚点语料库与文档自检
         run: python tests/doc_check.py
+      - name: 变异测试与 fuzz
+        run: python tests/gate_mutation.py
+      - name: Python 与浏览器跨端一致性
+        run: python tests/cross_impl_check.py
       - name: 发布打包门禁
-        run: python tools/release.py --version 1.5.0 --output dist
+        run: python tools/release.py --version 1.6.0 --output dist

@@ -1,0 +1,31 @@
+{
+  "version": "1.6.0",
+  "description": "声明台账：把版本号、信号数、引用数、示例组数、fixtures 数、体积基线等全部绑定到具体文件；scripts/claims_check.py 校验，CI 必跑，改错任一数字即失败并点名 file + claim_id。",
+  "claims": [
+    {"id": "C01", "name": "中文 SKILL 版本", "file": "SKILL.md", "kind": "frontmatter_version", "expected": "1.6.0"},
+    {"id": "C02", "name": "英文 SKILL 版本", "file": "SKILL.en.md", "kind": "frontmatter_version", "expected": "1.6.0"},
+    {"id": "C03", "name": "CI 打包版本", "file": ".github/workflows/ci.yml", "kind": "contains", "needle": "release.py --version 1.6.0", "expected": true},
+    {"id": "C04", "name": "S1–S30 信号数", "file": "references/ai_patterns.md", "kind": "regex_count", "pattern": "(?m)^### S\\d+\\s", "expected": 30},
+    {"id": "C05", "name": "示例组数（1–14）", "file": "references/examples.md", "kind": "regex_count", "pattern": "(?m)^## (?:[1-9]|1[0-4])\\. ", "expected": 14},
+    {"id": "C06", "name": "references 文档数", "file": "references", "kind": "dir_file_count", "suffix": ".md", "expected": 9},
+    {"id": "C07", "name": "SKILL.md 行数基线", "file": "SKILL.md", "kind": "file_lines", "expected": 180},
+    {"id": "C08", "name": "SKILL.md 字节基线", "file": "SKILL.md", "kind": "file_bytes", "expected": 18429},
+    {"id": "C09", "name": "scripts 脚本数", "file": "scripts", "kind": "dir_file_count", "suffix": ".py", "expected": 6},
+    {"id": "C10", "name": "CI selftest 步数", "file": ".github/workflows/ci.yml", "kind": "regex_count", "pattern": "--selftest", "expected": 6},
+    {"id": "C11", "name": "锚点抽取维度数", "file": "scripts/fidelity_check.py", "kind": "regex_count", "pattern": "(?m)^DIMS = \\[", "expected": 1},
+    {"id": "C12", "name": "锚点维度标签数", "file": "scripts/fidelity_check.py", "kind": "regex_count", "pattern": "(?m)^    \"(?:number|date|quote|negation|limiter|strength|proper)\":", "expected": 7},
+    {"id": "C13", "name": "fidelity 负向 fixtures 数", "file": "tests/fixtures.json", "kind": "json_value", "path": "fidelity_check.negative.length", "expected": 11},
+    {"id": "C14", "name": "fidelity 正向 fixtures 数", "file": "tests/fixtures.json", "kind": "json_value", "path": "fidelity_check.positive.length", "expected": 8},
+    {"id": "C15", "name": "protected 正向 fixtures 数", "file": "tests/fixtures.json", "kind": "json_value", "path": "protected_spans.positive.length", "expected": 4},
+    {"id": "C16", "name": "protected 负向 fixtures 数", "file": "tests/fixtures.json", "kind": "json_value", "path": "protected_spans.negative.length", "expected": 4},
+    {"id": "C17", "name": "锚点语料库正例组数", "file": "tests/anchor_corpus.json", "kind": "json_value", "path": "positive.length", "expected": 14},
+    {"id": "C18", "name": "锚点语料库陷阱例数", "file": "tests/anchor_corpus.json", "kind": "json_value", "path": "traps.length", "expected": 20},
+    {"id": "C19", "name": "跨端一致性向量数", "file": "tests/cross_impl_vectors.json", "kind": "json_value", "path": "vectors.length", "expected": 54},
+    {"id": "C20", "name": "跨端向量覆盖类别数", "file": "tests/cross_impl_vectors.json", "kind": "json_value", "path": "categories.length", "expected": 12},
+    {"id": "C21", "name": "浏览器端引擎存在", "file": "assets/fidelity.html", "kind": "contains", "needle": "<script id=\"anchor-engine\">", "expected": true},
+    {"id": "C22", "name": "锚点规范存在", "file": "references/anchor-spec.md", "kind": "contains", "needle": "# 事实锚点抽取与核验规范", "expected": true},
+    {"id": "C23", "name": "变异测试七维负例", "file": "tests/gate_mutation.py", "kind": "regex_count", "pattern": "(?m)^    \\(\"(?:number|date|quote|negation|limiter|strength|proper)\",", "expected": 7},
+    {"id": "C24", "name": "变异测试八类受保护片段", "file": "tests/gate_mutation.py", "kind": "regex_count", "pattern": "(?m)^    \\(\"(?:fence|inline_code|url|path|yaml|table_row|id|heading)\",", "expected": 8},
+    {"id": "C25", "name": "声明台账自有版本", "file": "claims.json", "kind": "json_value", "path": "version", "expected": "1.6.0"}
+  ]
+}

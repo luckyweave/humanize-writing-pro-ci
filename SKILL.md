@@ -7,7 +7,7 @@ description_zh: "文章读起来一股 AI 味？把中文改回人写的：去 A
 description_en: "Make Chinese prose sound natural while preserving your voice and meaning. Get feedback, polish sentences, restructure a draft, or edit a file using only the facts you provide."
 examples_zh: ["帮我把这段的 AI 味去掉，别加内容", "这篇公众号开头全是套话，帮我重写", "把这段周报改得像人写的，别这么官话"]
 examples_en: ["Strip the AI-ish tone from this passage, do not add content", "The opener of this article is pure filler, rewrite it", "Rewrite this weekly report so it does not sound like AI"]
-version: 1.5.0
+version: 1.6.0
 author: "Luckyweave"
 agent_created: true
 ---

@@ -62,7 +62,8 @@ python scripts/apply_rewrite_docx.py --selftest
 
 ## 实测与未测范围
 
-- 已测：脚本 selftest 18/18；fixtures + 文档自检 28/28；静态校验 `validate` 0 issues；preflight 0 high；golden set 锚点保留率 96.97%（32/33）、0 新增数字、反证用例全过；离线启发式检测器对照（4 信号方向不一致，1/8 全同向，即 G06 四信号全降）——验证「不承诺通过检测」立场。
+- 已测：6 个脚本 selftest 全过；声明台账 `claims.json` 25/25 一致；fixtures + 锚点语料库 + 文档自检 62/62；变异测试 15/15 全杀、fuzz 9/9；跨端一致性 Python 54/54、浏览器 JS 54/54（`assets/fidelity.html` 离线可用）；静态校验 `validate` 0 issues；preflight 0 high；golden set 锚点保留率 96.97%（32/33）、0 新增数字、反证用例全过；离线启发式检测器对照（4 信号方向不一致，1/8 全同向，即 G06 四信号全降）——验证「不承诺通过检测」立场。
+- 锚点口径与双端实现见 `references/anchor-spec.md`、`tests/cross_impl_vectors.json`、`tests/anchor_corpus.json`；14 组示例在机器口径下 8 组通过、6 组有复核线索（含 2 组真实信息删减），如实记录不冒充全过。
 - 未测：真实新会话触发率（16 条用例待实跑）；跨模型同题对照；真实用户试用；导出/渲染；商业检测器对照。
 - 检测器对照只用标准库离线信号代理，非商业检测器，不给 AI 概率/人味分/过检率，不构成过检测承诺。这些未测项不冒充通过，详见 `evaluation/` 下基线与评测报告。
 

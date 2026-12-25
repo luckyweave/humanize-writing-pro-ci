@@ -46,8 +46,13 @@ python scripts/fidelity_check.py --before original.md --after rewritten.md --jso
 python scripts/protected_spans.py --before original_file.md --after new_file.md --json
 python scripts/scan_patterns.py --text to-check.md --json
 python scripts/fidelity_check.py --selftest
+python scripts/claims_check.py
 python tests/doc_check.py
+python tests/gate_mutation.py
+python tests/cross_impl_check.py
 ```
+
+For a browser-based, offline second implementation of the same anchor rules (paste before/after, highlight differences, export Markdown/JSON), open `assets/fidelity.html` locally. The authoritative specification is `references/anchor-spec.md`.
 
 For `.docx` file edits, format-preserving landing (OOXML `<w:t>` only, all other parts byte-identical):
 
@@ -64,7 +69,7 @@ Exit codes: `0` no issue; `1` difference found; `2` argument or file error. Scri
 
 ## Tested and untested scope
 
-- Tested: script selftests 18/18; fixtures and doc check 25/25; static validation 0 issues; preflight 0 high; golden set anchor retention 96.97% (32/33), 0 added numbers, with adversarial cases; offline heuristic detector comparison on the golden set (see `evaluation/`, outside the package).
+- Tested: all 6 script selftests; claims ledger 25/25; fixtures, anchor corpus and doc check 62/62; mutation testing 15/15 killed and fuzz 9/9; Python/browser cross-implementation vectors 54/54 on both sides; static validation 0 issues; preflight 0 high; golden set anchor retention 96.97% (32/33), 0 added numbers, with adversarial cases; offline heuristic detector comparison on the golden set (see `evaluation/`, outside the package).
 - Untested: real new-session trigger rate (16 cases pending live runs); cross-model same-prompt comparison; real user trials; export and rendering.
 - Untested items are not claimed as passed. Commercial detector scores and real-user trials are outside this package. See baselines and reports under `evaluation/`.
 
