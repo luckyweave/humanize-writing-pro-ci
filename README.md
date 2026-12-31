@@ -62,9 +62,10 @@ python scripts/apply_rewrite_docx.py --selftest
 
 ## 实测与未测范围
 
-- 已测：6 个脚本 selftest 全过；声明台账 `claims.json` 25/25 一致；fixtures + 锚点语料库 + 文档自检 62/62；变异测试 15/15 全杀、fuzz 9/9；跨端一致性 Python 54/54、浏览器 JS 54/54（`assets/fidelity.html` 离线可用）；静态校验 `validate` 0 issues；preflight 0 high；golden set 锚点保留率 96.97%（32/33）、0 新增数字、反证用例全过；离线启发式检测器对照（4 信号方向不一致，1/8 全同向，即 G06 四信号全降）——验证「不承诺通过检测」立场。
-- 锚点口径与双端实现见 `references/anchor-spec.md`、`tests/cross_impl_vectors.json`、`tests/anchor_corpus.json`；14 组示例在机器口径下 8 组通过、6 组有复核线索（含 2 组真实信息删减），如实记录不冒充全过。
-- 未测：真实新会话触发率（16 条用例待实跑）；跨模型同题对照；真实用户试用；导出/渲染；商业检测器对照。
+- 已测：8 个脚本 selftest 全过（含 MCP 10/10、SBOM 2/2）；声明台账 `claims.json` 37/37 一致；fixtures + 锚点语料库 + 文档自检 62/62；变异测试 15/15 全杀、fuzz 9/9；跨端一致性 Python 54/54、浏览器 JS 54/54（`assets/fidelity.html` 离线可用）；静态校验 `validate` 0 issues；preflight 0 high；触发 eval v2 24/24 × 2 轮一致（TP=16 FP=0 FN=0 TN=8）；golden set 锚点保留率 96.97%（32/33）、0 新增数字、反证用例全过；离线启发式检测器对照（4 信号方向不一致，1/8 全同向，即 G06 四信号全降）——验证「不承诺通过检测」立场；两次构建逐字节一致、`SBOM` 与发布包逐项对上。
+- 锚点口径与双端实现见 `references/anchor-spec.md`、`tests/cross_impl_vectors.json`、`tests/anchor_corpus.json`；14 组示例在机器口径下 8 组通过、6 组有复核线索（含 2 组真实信息删减），如实记录不冒充全过。评测卡见 `EVAL.md`，治理与溯源见 `PROVENANCE.md`、`SECURITY.md`、`skill-sbom.json`。
+- 可选 MCP stdio 接入见 `references/setup-guide.md`：`python scripts/mcp_server.py --stdio`，暴露 `fidelity_check` / `protected_spans` / `scan_patterns` 三个只读工具与锚点规范只读资源。
+- 未测：真实新会话触发率（离线判读不是模型会话证据）；≥5 名真实用户盲评与第三方审计；H-X09 消融；商业检测器对照。
 - 检测器对照只用标准库离线信号代理，非商业检测器，不给 AI 概率/人味分/过检率，不构成过检测承诺。这些未测项不冒充通过，详见 `evaluation/` 下基线与评测报告。
 
 ## 归属

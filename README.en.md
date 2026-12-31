@@ -69,8 +69,9 @@ Exit codes: `0` no issue; `1` difference found; `2` argument or file error. Scri
 
 ## Tested and untested scope
 
-- Tested: all 6 script selftests; claims ledger 25/25; fixtures, anchor corpus and doc check 62/62; mutation testing 15/15 killed and fuzz 9/9; Python/browser cross-implementation vectors 54/54 on both sides; static validation 0 issues; preflight 0 high; golden set anchor retention 96.97% (32/33), 0 added numbers, with adversarial cases; offline heuristic detector comparison on the golden set (see `evaluation/`, outside the package).
-- Untested: real new-session trigger rate (16 cases pending live runs); cross-model same-prompt comparison; real user trials; export and rendering.
+- Tested: all 8 script selftests (including MCP 10/10 and SBOM 2/2); claims ledger 37/37; fixtures, anchor corpus and doc check 62/62; mutation testing 15/15 killed and fuzz 9/9; Python/browser cross-implementation vectors 54/54 on both sides; static validation 0 issues; preflight 0 high; trigger eval v2 24/24 × 2 rounds (TP=16 FP=0 FN=0 TN=8); golden set anchor retention 96.97% (32/33), 0 added numbers, with adversarial cases; offline heuristic detector comparison on the golden set (see `evaluation/`, outside the package); byte-identical reproducible builds and SBOM-to-zip verification. See `EVAL.md`, `PROVENANCE.md`, `SECURITY.md`, and `skill-sbom.json`.
+- Optional MCP stdio server (`python scripts/mcp_server.py --stdio`) exposes `fidelity_check`, `protected_spans`, and `scan_patterns` as read-only tools plus the anchor specification as a read-only resource; see `references/setup-guide.md`.
+- Untested: real new-session trigger rate (offline routing is not model-session evidence); >=5 real-user blind evaluations and third-party audit; H-X09 ablations; commercial detector comparison.
 - Untested items are not claimed as passed. Commercial detector scores and real-user trials are outside this package. See baselines and reports under `evaluation/`.
 
 ## Detection boundary

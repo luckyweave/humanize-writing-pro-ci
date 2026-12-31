@@ -68,9 +68,13 @@ def main():
 
     os.makedirs(args.output, exist_ok=True)
     zip_path = os.path.join(args.output, "AI语调消除大师-v%s.zip" % ver)
+    # 固定 zip entry 时间戳与权限，保证相同源码两次构建字节完全一致（可复现发布）。
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for fp, arc in body:
-            z.write(fp, arc)
+            info = zipfile.ZipInfo(arc, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, open(fp, "rb").read())
 
     # 复查包内杂质
     with zipfile.ZipFile(zip_path) as z:

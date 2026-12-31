@@ -48,10 +48,34 @@ python scripts/scan_patterns.py --selftest
 
 ## 离线与隐私边界
 
-- 三个脚本只读输入文件，不写盘、不联网、不起子进程、不读环境变量中的凭据。
+- `fidelity_check` / `protected_spans` / `scan_patterns` 三个核验脚本只读输入文件，不写盘、不联网、不起子进程、不读环境变量中的凭据。
 - 不收集、不上传你的文本。所有比对在本机完成。
 - 输出是线索，不是判决：同义改写、合理换算可能误报；归因、作者立场、比较对象仍需人工核对。脚本误报不得自动改稿。
 
 ## 无 Python 时怎么降级
 
 按 SKILL.md 第五步十项门槛逐项人工核对：数字日期、人名机构名、引文、否定词、比较对象、范围条件、时间状态、归因、判断强度与范围、作者立场；再做双向语义核对。文件改写按交付形态一节的受保护清单逐项核对。核对不到的一律标注「未机器验证」，不宣称通过。
+
+## 可选：MCP stdio 接入
+
+需要让其他 Agent 运行时直接调用核验能力时，可启动内置 MCP server（仅标准库、离线、只读）：
+
+```text
+python scripts/mcp_server.py --stdio
+python scripts/mcp_server.py --selftest
+```
+
+MCP 客户端配置示例（把路径替换为解压后的实际目录）：
+
+```json
+{
+  "mcpServers": {
+    "humanize-writing-pro": {
+      "command": "python",
+      "args": ["D:/path/to/humanize-writing-pro/scripts/mcp_server.py", "--stdio"]
+    }
+  }
+}
+```
+
+工具：`fidelity_check`、`protected_spans`、`scan_patterns`；只读资源：`skill://humanize-writing-pro/references/anchor-spec.md`。传输为换行分隔 JSON-RPC 2.0；输出为复核线索不是判决，误报不得自动改稿。

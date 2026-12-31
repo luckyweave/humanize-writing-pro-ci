@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "name": "humanize-writing-pro",
+  "version": "1.7.0",
+  "hash_algorithm": "SHA-256",
+  "generated_by": "tools/sbom.py --generate",
+  "self_exclusion": "skill-sbom.json 不哈希自身；发布 zip 的 SHA256 见 SHA256SUMS",
+  "file_count": 37,
+  "total_bytes": 384383,
+  "files": [
+    {
+      "path": "EVAL.md",
+      "bytes": 3354,
+      "sha256": "4F05894ABD6729C1B4579E5891B6B55CA716CA0CAFE3585F690A47A9B376C42D"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1351,
+      "sha256": "9960A324764616EAF8779439821DA4DB1546B74978FCF282F52DA521039131B9"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 2895,
+      "sha256": "D99F53E3CF3CEE8AC9F179544FF2BE855EEF3F3EB7E54833EF0DE5F0FE5774B7"
+    },
+    {
+      "path": "README.en.md",
+      "bytes": 5913,
+      "sha256": "E673E5E5F990EA7FE9AF47D9566B6693EFF4A10200112491F783BCE16C534C63"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4789,
+      "sha256": "0760219ABEA9A1200BA4AA2C06CEE91E91BB3EB754E5F630922055AE5FFBC411"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 3593,
+      "sha256": "B02F7916656EB7E9C4EC530BCFAA3F07F87698C1826F65D0646F39E9681319D3"
+    },
+    {
+      "path": "SKILL.en.md",
+      "bytes": 23865,
+      "sha256": "E146A5DACC1663368D386F15A22AC6EE50F502F84B434C091F897665439AB889"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 18429,
+      "sha256": "475471AD919CC6A94C8EA8834BC1519C41D4D18B534E7F3D6053A10A1EDD4736"
+    },
+    {
+      "path": "assets/fidelity.html",
+      "bytes": 20784,
+      "sha256": "45434BC34BF1E3AA35FF6CB69992FDA9F7B3A0483BF45A7FE4429075D7F981B7"
+    },
+    {
+      "path": "claims.json",
+      "bytes": 6153,
+      "sha256": "D58A7B1D74849C07F93AB1591D50F0BA31E9CE3B5CB22B89AEDAE05041A87C45"
+    },
+    {
+      "path": "examples.html",
+      "bytes": 2762,
+      "sha256": "392F5BCBF833E8EA99965CBE9AC37A692E2DF66C1ECFB92F9D920E8F71B7E822"
+    },
+    {
+      "path": "references/ai_patterns.md",
+      "bytes": 17769,
+      "sha256": "FCC6455033F2BA4A1F4F8F3EF961494551C9C4EFBFB087B3FA51F4C9A71427B2"
+    },
+    {
+      "path": "references/anchor-spec.md",
+      "bytes": 8579,
+      "sha256": "F8355BA440E5F9215A6C912FEFFEAD7E2B882F0E49C6D9237D7F58506F08F7B8"
+    },
+    {
+      "path": "references/chinese_style.md",
+      "bytes": 10076,
+      "sha256": "6D80573A81037073CE18DAB999A3E5068CE259C589EEDB3328532DD1799E4E2F"
+    },
+    {
+      "path": "references/evaluation_template.md",
+      "bytes": 7650,
+      "sha256": "BE22B3CFEC7F49FE2E7B1DAEC53D26C0BBFEAC3B3BB8B240067EB1643A0CD9DD"
+    },
+    {
+      "path": "references/examples.md",
+      "bytes": 23801,
+      "sha256": "CB225568FD72DA5DB0F0950F502BE0F0F93DC8FAFA58BD01337D9C42A3F2CB0A"
+    },
+    {
+      "path": "references/human_writing.md",
+      "bytes": 8801,
+      "sha256": "13519DD0B0BF269231E8A1FBAE0C38BFF702AC66F70FB73551DA42413D58399F"
+    },
+    {
+      "path": "references/rewriting_rules.md",
+      "bytes": 8310,
+      "sha256": "E96B28688EDDC0F6A02A9C8A27CA8FB795ECF31B4CA99F7B4042F21B6983427D"
+    },
+    {
+      "path": "references/setup-guide.md",
+      "bytes": 3404,
+      "sha256": "42E99E4089E0D4E97DFDD4BE4E4236E8D694E48784A9A91A7EF7EE40711946E5"
+    },
+    {
+      "path": "references/writing_principles.md",
+      "bytes": 5521,
+      "sha256": "AA0D83C424B0D4E971C02FB5F3BC9338F7AEDC795613029265EB0FD15398C548"
+    },
+    {
+      "path": "scripts/apply_rewrite_docx.py",
+      "bytes": 18087,
+      "sha256": "62AC19B09C8220DDFF34A31D0CB06E185666FB8AB2317A8F0251934FB6C2E9BD"
+    },
+    {
+      "path": "scripts/check_environment.py",
+      "bytes": 6140,
+      "sha256": "0119925A618B6FF2AF3F348A7FCEBFD1B06B987436A74949FFE2CC6E9CCABAC4"
+    },
+    {
+      "path": "scripts/claims_check.py",
+      "bytes": 4544,
+      "sha256": "6D6FDD021E2386C9AE23069C8CDC1A506061ECE181C353883A212002BC9CC43E"
+    },
+    {
+      "path": "scripts/fidelity_check.py",
+      "bytes": 15306,
+      "sha256": "E5C6928647FDACA68F103ECA0B924B90AD3DF39AA28EABC7EBC4247E16F497A9"
+    },
+    {
+      "path": "scripts/mcp_server.py",
+      "bytes": 13861,
+      "sha256": "4D76C4E7C60337B5666454469F217C1BEE511E9B712D7DE43324F169611E13BC"
+    },
+    {
+      "path": "scripts/protected_spans.py",
+      "bytes": 7187,
+      "sha256": "4EABAD021393AB586518A9B4E5731F2357F038FB1461E48B6031CC8F23A9EBF8"
+    },
+    {
+      "path": "scripts/scan_patterns.py",
+      "bytes": 5087,
+      "sha256": "1357287342C7AF69DD4352F0DE71AC4521A4F2B5A9BF5FE75EF204B424964F08"
+    },
+    {
+      "path": "skill-dependencies.json",
+      "bytes": 3878,
+      "sha256": "89362BF206CD197084122EC74482B94E1EAE0AFFF51458CE53FABAE499405954"
+    },
+    {
+      "path": "tests/anchor_corpus.json",
+      "bytes": 31716,
+      "sha256": "D74FD91CCBE713D9E3BFDBD3727945D7F7246B1925DE92A57A382DDE4D77916B"
+    },
+    {
+      "path": "tests/cross_impl_check.py",
+      "bytes": 5772,
+      "sha256": "3A33DBA77DD5F4633C2F34B3015FC538F484165FBE37585EF150BD61D59E0BA4"
+    },
+    {
+      "path": "tests/cross_impl_vectors.json",
+      "bytes": 52035,
+      "sha256": "336B0D3FE84841928A9AC8C64EF13FD22621C66343FE34302B87F5A399A68A1C"
+    },
+    {
+      "path": "tests/doc_check.py",
+      "bytes": 6523,
+      "sha256": "E9C91F82AB2A3DDCAE5B731FFAFEAF1652A137F985983A0CF597239E0AC6BE09"
+    },
+    {
+      "path": "tests/fixtures.json",
+      "bytes": 5045,
+      "sha256": "74D4CB3327E480E54917F1253CDC8569EC1EAD7B2313B874C2338364347B5FB2"
+    },
+    {
+      "path": "tests/gate_mutation.py",
+      "bytes": 6156,
+      "sha256": "720DA44B575E77C22C88D91C3E3FC7F602BA9E166400A224AA41BD98D3E7ABC2"
+    },
+    {
+      "path": "tests/trigger-cases.md",
+      "bytes": 3133,
+      "sha256": "E7B9C9CEEEB1AE12A55E84E4471B5EA1D7A458338D7BFB553C4C5CEE0E494660"
+    },
+    {
+      "path": "tools/release.py",
+      "bytes": 4269,
+      "sha256": "AAC142970D75A029EC4921C3147FAD22DD1BAF7EB20A9CC2895F1A42CBEFC4A1"
+    },
+    {
+      "path": "tools/sbom.py",
+      "bytes": 7845,
+      "sha256": "27E3B81584F99C49BA47F90584A6B9D5DDB41B03CE0E0DE874A3686B3B1B4416"
+    }
+  ]
+}

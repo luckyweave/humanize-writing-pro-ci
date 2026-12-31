@@ -71,6 +71,15 @@ def check_docs():
     if "14 组" not in ex and "1–14" not in ex:
         issues.append("examples.md 未体现 14 组")
 
+    # 引号形态口径一致性：文档不得允许调整引号样式，否则与 anchor-spec/fidelity_check 冲突
+    for fn in ("references/evaluation_template.md", "references/rewriting_rules.md"):
+        p = os.path.join(ROOT, fn)
+        if os.path.exists(p):
+            src = open(p, encoding="utf-8").read()
+            for bad in ("只允许调整引号样式", "可以调整引号样式"):
+                if bad in src:
+                    issues.append(fn + " 与 anchor-spec 引号样式口径冲突: " + bad)
+
     for script in REQUIRED_SCRIPTS:
         p = os.path.join(ROOT, "scripts", script)
         if os.path.exists(p):
