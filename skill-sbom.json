@@ -6,7 +6,7 @@
   "generated_by": "tools/sbom.py --generate",
   "self_exclusion": "skill-sbom.json 不哈希自身；发布 zip 的 SHA256 见 SHA256SUMS",
   "file_count": 37,
-  "total_bytes": 384383,
+  "total_bytes": 381255,
   "files": [
     {
       "path": "EVAL.md",
@@ -150,8 +150,8 @@
     },
     {
       "path": "tests/anchor_corpus.json",
-      "bytes": 31716,
-      "sha256": "D74FD91CCBE713D9E3BFDBD3727945D7F7246B1925DE92A57A382DDE4D77916B"
+      "bytes": 30777,
+      "sha256": "E25F93FCF69F01A3EE7A67F708B2580FF3FD9A9AD46D8671D4EDD4A7E3AA4FD9"
     },
     {
       "path": "tests/cross_impl_check.py",
@@ -160,8 +160,8 @@
     },
     {
       "path": "tests/cross_impl_vectors.json",
-      "bytes": 52035,
-      "sha256": "336B0D3FE84841928A9AC8C64EF13FD22621C66343FE34302B87F5A399A68A1C"
+      "bytes": 49846,
+      "sha256": "B14A02BDD537D92F9DDBFD4FBA862E464088CC6B8C817F98A56CE5C26CBF506E"
     },
     {
       "path": "tests/doc_check.py",
