@@ -42,7 +42,10 @@ python scripts/scan_patterns.py --text 待查.md --json
 python scripts/fidelity_check.py --selftest
 python scripts/protected_spans.py --selftest
 python scripts/scan_patterns.py --selftest
+python scripts/evidence_kit.py --selftest
 ```
+
+`scripts/evidence_kit.py` 是统一结果/错误结构与 fixture runner 的轻量内核，供声明台账与文档自检复用；`--sha256 文件路径` 可单独算文件哈希，只读离线、仅标准库。
 
 退出码：`0` 无问题；`1` 发现差异；`2` 参数或文件错误。
 

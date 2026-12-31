@@ -22,6 +22,7 @@ REQUIRED_SCRIPTS = ["fidelity_check.py", "protected_spans.py", "scan_patterns.py
 REQUIRED_REFS = [
     "ai_patterns.md", "human_writing.md", "chinese_style.md", "writing_principles.md",
     "rewriting_rules.md", "examples.md", "evaluation_template.md",
+    "rhetoric-reader-supplement.md",
 ]
 
 
@@ -64,6 +65,14 @@ def check_docs():
     ids = re.findall(r"^### (S\d+)\s", ap, re.M)
     if len(ids) != 30 or ids != ["S%d" % i for i in range(1, 31)]:
         issues.append("ai_patterns 信号编号非 S1–S30 连续，实际 %d 条" % len(ids))
+
+    sup = open(os.path.join(ROOT, "references", "rhetoric-reader-supplement.md"), encoding="utf-8").read()
+    rids = re.findall(r"^### (R\d+)\s", sup, re.M)
+    if rids != ["R%d" % i for i in range(1, 6)]:
+        issues.append("修辞补充清单编号非 R1–R5 连续，实际 %s" % rids)
+    for token in ("信号", "为什么假", "改法", "对照", "可留"):
+        if sup.count(token) < 5:
+            issues.append("修辞补充清单五要素不完整: %s" % token)
 
     ex = open(os.path.join(ROOT, "references", "examples.md"), encoding="utf-8").read()
     if "第 1–14 节" not in skill and "1–14" not in skill:

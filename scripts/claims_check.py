@@ -15,6 +15,8 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CLAIMS = os.path.join(ROOT, "claims.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import evidence_kit as ek  # noqa: E402
 
 
 def read_text(rel):
@@ -124,6 +126,7 @@ def main():
         "checked": len(doc["claims"]),
         "failed": len(failures),
         "failures": failures,
+        "errors": [ek.fail(f)[1]["error"] for f in failures],
     }
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

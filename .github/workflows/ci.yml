@@ -44,7 +44,9 @@ jobs:
           python scripts/apply_rewrite_docx.py --selftest
           python scripts/claims_check.py --selftest
           python scripts/mcp_server.py --selftest
+          python scripts/evidence_kit.py --selftest
           python tools/sbom.py --selftest
+          python tools/cross_agent_pack.py --selftest
       - name: 声明台账校验
         run: python scripts/claims_check.py
       - name: fixtures、锚点语料库与文档自检
@@ -54,6 +56,6 @@ jobs:
       - name: Python 与浏览器跨端一致性
         run: python tests/cross_impl_check.py
       - name: 发布打包门禁
-        run: python tools/release.py --version 1.7.0 --output dist
+        run: python tools/release.py --version 1.8.0 --output dist
       - name: SBOM 与发布包逐项校验
-        run: python tools/sbom.py --verify dist/AI语调消除大师-v1.7.0.zip --sums dist/SHA256SUMS
+        run: python tools/sbom.py --verify dist/AI语调消除大师-v1.8.0.zip --sums dist/SHA256SUMS

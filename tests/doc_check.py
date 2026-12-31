@@ -19,6 +19,7 @@ TESTS = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(TESTS, "fixtures.json")
 CORPUS = os.path.join(TESTS, "anchor_corpus.json")
 sys.path.insert(0, SCRIPTS)
+import evidence_kit as ek  # noqa: E402
 import fidelity_check as fc  # noqa: E402
 
 
@@ -40,36 +41,38 @@ def apply_replace(base, spec):
 
 
 def run_fidelity(cases):
-    results = []
-    for group in ("negative", "positive"):
-        for c in cases[group]:
-            with tempfile.TemporaryDirectory() as d:
-                bf = os.path.join(d, "before.md")
-                af = os.path.join(d, "after.md")
-                open(bf, "w", encoding="utf-8").write(c["before"])
-                open(af, "w", encoding="utf-8").write(c["after"])
-                code, out, err = run_script("fidelity_check.py", ["--before", bf, "--after", af, "--json"])
-                ok = code == c["expected_exit"]
-                results.append({"id": c["id"], "name": c["name"], "group": group,
-                                "expected": c["expected_exit"], "got": code, "pass": ok})
-    return results
+    flat = [dict(c, group=g) for g in ("negative", "positive") for c in cases[g]]
+
+    def runner(c):
+        with tempfile.TemporaryDirectory() as d:
+            bf = os.path.join(d, "before.md")
+            af = os.path.join(d, "after.md")
+            open(bf, "w", encoding="utf-8").write(c["before"])
+            open(af, "w", encoding="utf-8").write(c["after"])
+            code, out, err = run_script("fidelity_check.py", ["--before", bf, "--after", af, "--json"])
+        return code, err.strip()
+
+    r = ek.run_fixtures(flat, runner)
+    return [dict({k: v for k, v in row.items() if k != "detail"}, group=c["group"])
+            for row, c in zip(r["results"], flat)]
 
 
 def run_protected(cases):
     base = cases["base"]
-    results = []
-    for group in ("positive", "negative"):
-        for c in cases[group]:
-            with tempfile.TemporaryDirectory() as d:
-                bf = os.path.join(d, "before.md")
-                af = os.path.join(d, "after.md")
-                open(bf, "w", encoding="utf-8").write(base)
-                open(af, "w", encoding="utf-8").write(apply_replace(base, c["after"]))
-                code, out, err = run_script("protected_spans.py", ["--before", bf, "--after", af, "--json"])
-                ok = code == c["expected_exit"]
-                results.append({"id": c["id"], "name": c["name"], "group": group,
-                                "expected": c["expected_exit"], "got": code, "pass": ok})
-    return results
+    flat = [dict(c, group=g) for g in ("positive", "negative") for c in cases[g]]
+
+    def runner(c):
+        with tempfile.TemporaryDirectory() as d:
+            bf = os.path.join(d, "before.md")
+            af = os.path.join(d, "after.md")
+            open(bf, "w", encoding="utf-8").write(base)
+            open(af, "w", encoding="utf-8").write(apply_replace(base, c["after"]))
+            code, out, err = run_script("protected_spans.py", ["--before", bf, "--after", af, "--json"])
+        return code, err.strip()
+
+    r = ek.run_fixtures(flat, runner)
+    return [dict({k: v for k, v in row.items() if k != "detail"}, group=c["group"])
+            for row, c in zip(r["results"], flat)]
 
 
 def run_docs():

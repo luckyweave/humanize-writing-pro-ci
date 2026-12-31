@@ -18,7 +18,6 @@
 import argparse
 import json
 import os
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -215,73 +214,56 @@ def serve_stdio():
     return 0
 
 
-def _rpc(proc, mid, method, params=None):
+def _call(mid, method, params=None):
+    """直接调用与 --stdio 相同的 JSON-RPC 分发器，不另起子进程。"""
     msg = {"jsonrpc": "2.0", "id": mid, "method": method}
     if params is not None:
         msg["params"] = params
-    proc.stdin.write(json.dumps(msg, ensure_ascii=False) + "\n")
-    proc.stdin.flush()
-    for _ in range(20):
-        line = proc.stdout.readline()
-        if not line:
-            raise RuntimeError("MCP 子进程意外退出")
-        r = json.loads(line)
-        if r.get("id") == mid:
-            return r
-    raise RuntimeError("未收到 id=%s 的响应" % mid)
+    return handle(msg)
 
 
 def run_selftest():
-    """内管道客户端：启动自身 --stdio，逐项验证 tools/list 与三个 tools 及资源。"""
+    """直接调用同一分发器：验证 initialize、tools/list、三个 tools 与资源。"""
     passed, failed, details = 0, 0, []
-    proc = subprocess.Popen(
-        [sys.executable, os.path.abspath(__file__), "--stdio"],
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        text=True, encoding="utf-8", errors="replace",
-    )
     checks = []
-    try:
-        r = _rpc(proc, 1, "initialize")
-        checks.append(("initialize", r.get("result", {}).get("serverInfo", {}).get("name") == SERVER_NAME))
-        r = _rpc(proc, 2, "tools/list")
-        names = [t["name"] for t in r.get("result", {}).get("tools", [])]
-        checks.append(("tools/list 三工具", set(names) == {"fidelity_check", "protected_spans", "scan_patterns"}))
+    r = _call(1, "initialize")
+    checks.append(("initialize", r.get("result", {}).get("serverInfo", {}).get("name") == SERVER_NAME))
+    r = _call(2, "tools/list")
+    names = [t["name"] for t in r.get("result", {}).get("tools", [])]
+    checks.append(("tools/list 三工具", set(names) == {"fidelity_check", "protected_spans", "scan_patterns"}))
 
-        r = _rpc(proc, 3, "tools/call", {"name": "fidelity_check", "arguments": {
-            "before": "共核对 27 份资料，发现 4 处漏填。",
-            "after": "这周核对了 27 份资料，查出 4 处漏填。",
-        }})
-        checks.append(("fidelity_check 正例", r.get("result", {}).get("content", [{}])[0].get("text", "").find('"ok": true') >= 0))
-        r = _rpc(proc, 4, "tools/call", {"name": "fidelity_check", "arguments": {
-            "before": "共核对 27 份资料，发现 4 处漏填。",
-            "after": "共核对 25 份资料，发现 4 处漏填。",
-        }})
-        checks.append(("fidelity_check 篡改抓到", r.get("result", {}).get("content", [{}])[0].get("text", "").find('"ok": false') >= 0))
+    r = _call(3, "tools/call", {"name": "fidelity_check", "arguments": {
+        "before": "共核对 27 份资料，发现 4 处漏填。",
+        "after": "这周核对了 27 份资料，查出 4 处漏填。",
+    }})
+    checks.append(("fidelity_check 正例", '"ok": true' in r.get("result", {}).get("content", [{}])[0].get("text", "")))
+    r = _call(4, "tools/call", {"name": "fidelity_check", "arguments": {
+        "before": "共核对 27 份资料，发现 4 处漏填。",
+        "after": "共核对 25 份资料，发现 4 处漏填。",
+    }})
+    checks.append(("fidelity_check 篡改抓到", '"ok": false' in r.get("result", {}).get("content", [{}])[0].get("text", "")))
 
-        base = "```python\nbudget = 800\n```\n正文一段。"
-        r = _rpc(proc, 5, "tools/call", {"name": "protected_spans", "arguments": {
-            "before": base, "after": base.replace("正文一段。", "正文写得自然些。"),
-        }})
-        checks.append(("protected_spans 正例", r.get("result", {}).get("content", [{}])[0].get("text", "").find('"ok": true') >= 0))
-        r = _rpc(proc, 6, "tools/call", {"name": "protected_spans", "arguments": {
-            "before": base, "after": base.replace("budget = 800", "budget = 900"),
-        }})
-        checks.append(("protected_spans 篡改抓到", r.get("result", {}).get("content", [{}])[0].get("text", "").find('"ok": false') >= 0))
+    base = "```python\nbudget = 800\n```\n正文一段。"
+    r = _call(5, "tools/call", {"name": "protected_spans", "arguments": {
+        "before": base, "after": base.replace("正文一段。", "正文写得自然些。"),
+    }})
+    checks.append(("protected_spans 正例", '"ok": true' in r.get("result", {}).get("content", [{}])[0].get("text", "")))
+    r = _call(6, "tools/call", {"name": "protected_spans", "arguments": {
+        "before": base, "after": base.replace("budget = 800", "budget = 900"),
+    }})
+    checks.append(("protected_spans 篡改抓到", '"ok": false' in r.get("result", {}).get("content", [{}])[0].get("text", "")))
 
-        r = _rpc(proc, 7, "tools/call", {"name": "scan_patterns", "arguments": {
-            "text": "众所周知，综上所述，奠定了坚实基础。",
-        }})
-        checks.append(("scan_patterns 命中", '"count": 3' in r.get("result", {}).get("content", [{}])[0].get("text", "")))
+    r = _call(7, "tools/call", {"name": "scan_patterns", "arguments": {
+        "text": "众所周知，综上所述，奠定了坚实基础。",
+    }})
+    checks.append(("scan_patterns 命中", '"count": 3' in r.get("result", {}).get("content", [{}])[0].get("text", "")))
 
-        r = _rpc(proc, 8, "tools/call", {"name": "fidelity_check", "arguments": {"before": "只有 before"}})
-        checks.append(("参数缺漏 isError", r.get("result", {}).get("isError") is True))
-        r = _rpc(proc, 9, "resources/list")
-        checks.append(("resources/list", len(r.get("result", {}).get("resources", [])) == 1))
-        r = _rpc(proc, 10, "resources/read", {"uri": SPEC_URI})
-        checks.append(("resources/read 锚点规范", "事实锚点" in r.get("result", {}).get("contents", [{}])[0].get("text", "")))
-    finally:
-        proc.stdin.close()
-        proc.wait(timeout=10)
+    r = _call(8, "tools/call", {"name": "fidelity_check", "arguments": {"before": "只有 before"}})
+    checks.append(("参数缺漏 isError", r.get("result", {}).get("isError") is True))
+    r = _call(9, "resources/list")
+    checks.append(("resources/list", len(r.get("result", {}).get("resources", [])) == 1))
+    r = _call(10, "resources/read", {"uri": SPEC_URI})
+    checks.append(("resources/read 锚点规范", "事实锚点" in r.get("result", {}).get("contents", [{}])[0].get("text", "")))
     for name, ok in checks:
         if ok:
             passed += 1

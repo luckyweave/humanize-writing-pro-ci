@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "name": "humanize-writing-pro",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "hash_algorithm": "SHA-256",
   "generated_by": "tools/sbom.py --generate",
   "self_exclusion": "skill-sbom.json 不哈希自身；发布 zip 的 SHA256 见 SHA256SUMS",
-  "file_count": 37,
-  "total_bytes": 381255,
+  "file_count": 40,
+  "total_bytes": 409190,
   "files": [
     {
       "path": "EVAL.md",
-      "bytes": 3354,
-      "sha256": "4F05894ABD6729C1B4579E5891B6B55CA716CA0CAFE3585F690A47A9B376C42D"
+      "bytes": 4436,
+      "sha256": "D0D27F43034D917B21158B92A0C027D206B50D2179448401D20D1B1154C07C9C"
     },
     {
       "path": "LICENSE",
@@ -21,17 +21,17 @@
     {
       "path": "PROVENANCE.md",
       "bytes": 2895,
-      "sha256": "D99F53E3CF3CEE8AC9F179544FF2BE855EEF3F3EB7E54833EF0DE5F0FE5774B7"
+      "sha256": "FF82FF9E04487972DBB28ABA2C75D82A5BDFB5C66F6E0679A494EBC923AC3D55"
     },
     {
       "path": "README.en.md",
-      "bytes": 5913,
-      "sha256": "E673E5E5F990EA7FE9AF47D9566B6693EFF4A10200112491F783BCE16C534C63"
+      "bytes": 6404,
+      "sha256": "A17F1FBB7B275E528ECAF88346B9100F679C01E96DB6EB681B1E669DE3D0B40A"
     },
     {
       "path": "README.md",
-      "bytes": 4789,
-      "sha256": "0760219ABEA9A1200BA4AA2C06CEE91E91BB3EB754E5F630922055AE5FFBC411"
+      "bytes": 5334,
+      "sha256": "A7783CBAEFB71E4F8837B5F174CFB67493A6176204AEDD7900A261778DE0F654"
     },
     {
       "path": "SECURITY.md",
@@ -41,12 +41,12 @@
     {
       "path": "SKILL.en.md",
       "bytes": 23865,
-      "sha256": "E146A5DACC1663368D386F15A22AC6EE50F502F84B434C091F897665439AB889"
+      "sha256": "04FF40D408BC8735458846CD5CD0542325D0A5B20601B54DC9BB92E9BB02BEE9"
     },
     {
       "path": "SKILL.md",
-      "bytes": 18429,
-      "sha256": "475471AD919CC6A94C8EA8834BC1519C41D4D18B534E7F3D6053A10A1EDD4736"
+      "bytes": 18424,
+      "sha256": "C8C7A6732C2407A3BB42F01345018B18EF8B5D76DA75AA9F97E08B599878E309"
     },
     {
       "path": "assets/fidelity.html",
@@ -55,8 +55,8 @@
     },
     {
       "path": "claims.json",
-      "bytes": 6153,
-      "sha256": "D58A7B1D74849C07F93AB1591D50F0BA31E9CE3B5CB22B89AEDAE05041A87C45"
+      "bytes": 7377,
+      "sha256": "0E4797512139469423C8F5E4583F1B976DF6E832EC9577E5561567DF5D99E281"
     },
     {
       "path": "examples.html",
@@ -90,8 +90,8 @@
     },
     {
       "path": "references/human_writing.md",
-      "bytes": 8801,
-      "sha256": "13519DD0B0BF269231E8A1FBAE0C38BFF702AC66F70FB73551DA42413D58399F"
+      "bytes": 9004,
+      "sha256": "20F8F23F7382EBECF53B8DB49AD73F556AF7060AAB2350EEAA472621A2D508F1"
     },
     {
       "path": "references/rewriting_rules.md",
@@ -99,9 +99,14 @@
       "sha256": "E96B28688EDDC0F6A02A9C8A27CA8FB795ECF31B4CA99F7B4042F21B6983427D"
     },
     {
+      "path": "references/rhetoric-reader-supplement.md",
+      "bytes": 11775,
+      "sha256": "9578929A16180759C5988ED16D102055E81A99658EE8CEFEBF0D49F768E09286"
+    },
+    {
       "path": "references/setup-guide.md",
-      "bytes": 3404,
-      "sha256": "42E99E4089E0D4E97DFDD4BE4E4236E8D694E48784A9A91A7EF7EE40711946E5"
+      "bytes": 3659,
+      "sha256": "4F8F256555C68D6F997351D46E258BA9190C60AF64FDD8C31D292FB720BC902E"
     },
     {
       "path": "references/writing_principles.md",
@@ -115,13 +120,18 @@
     },
     {
       "path": "scripts/check_environment.py",
-      "bytes": 6140,
-      "sha256": "0119925A618B6FF2AF3F348A7FCEBFD1B06B987436A74949FFE2CC6E9CCABAC4"
+      "bytes": 6658,
+      "sha256": "5ED6FDF986E10F83EE3B34E9A386AF62E4C0C984421782C39B0FCB78B192F847"
     },
     {
       "path": "scripts/claims_check.py",
-      "bytes": 4544,
-      "sha256": "6D6FDD021E2386C9AE23069C8CDC1A506061ECE181C353883A212002BC9CC43E"
+      "bytes": 4709,
+      "sha256": "A4BD992EA032DFD5ABA6C9D36A56078FDA54C099CB0DB766486F1AB0B7ACF611"
+    },
+    {
+      "path": "scripts/evidence_kit.py",
+      "bytes": 6581,
+      "sha256": "BB52D958DE058C4D3901D7DF35EBA381A2C8F4A2CCAFD06C08F3D36A6B2D9C25"
     },
     {
       "path": "scripts/fidelity_check.py",
@@ -130,8 +140,8 @@
     },
     {
       "path": "scripts/mcp_server.py",
-      "bytes": 13861,
-      "sha256": "4D76C4E7C60337B5666454469F217C1BEE511E9B712D7DE43324F169611E13BC"
+      "bytes": 13040,
+      "sha256": "A7567FE9CF9A1B0E39A4CA296EDDDFB711DD60BEFB4F7F4F6C3F5C31C2325CB5"
     },
     {
       "path": "scripts/protected_spans.py",
@@ -165,8 +175,8 @@
     },
     {
       "path": "tests/doc_check.py",
-      "bytes": 6523,
-      "sha256": "E9C91F82AB2A3DDCAE5B731FFAFEAF1652A137F985983A0CF597239E0AC6BE09"
+      "bytes": 6473,
+      "sha256": "A57685A5934B2F796128FCC9FE756609DEA73D6FA4D6AD9D376D6E4186C0612B"
     },
     {
       "path": "tests/fixtures.json",
@@ -182,6 +192,11 @@
       "path": "tests/trigger-cases.md",
       "bytes": 3133,
       "sha256": "E7B9C9CEEEB1AE12A55E84E4471B5EA1D7A458338D7BFB553C4C5CEE0E494660"
+    },
+    {
+      "path": "tools/cross_agent_pack.py",
+      "bytes": 5972,
+      "sha256": "6AF0C1CD4ACD06859AD305B0DFF17BA4DEE94D93171E477C10C234D095CD9787"
     },
     {
       "path": "tools/release.py",

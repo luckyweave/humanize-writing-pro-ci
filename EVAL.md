@@ -1,6 +1,6 @@
 # 评测卡（EVAL）
 
-版本：`1.7.0`
+版本：`1.8.0`
 口径：全部数字来自包内脚本或 `evaluation/` 离线核验，可复算；**离线静态判读不是真实模型会话证据**。不写「检测器通过率」作为卖点。
 
 ## 1. 触发
@@ -24,7 +24,8 @@
 | 变异测试 / fuzz | 7 维 + 8 类受保护片段 = 15/15 全杀；fuzz 9/9 无崩溃 |
 | 受保护片段与 fixtures 数 | `tests/fixtures.json`：fidelity 负向 11、正向 8；protected 正向 4、负向 4；`doc_check.py` 62/62 |
 | 声明台账 | `claims.json` 逐项绑定版本、信号数、引用数、fixtures 数、示例组数、体积基线；`claims_check.py` 改错任一数字即失败并点名 `file + claim_id` |
-| MCP / SBOM 自检 | `scripts/mcp_server.py --selftest` 10/10；`tools/sbom.py --selftest` 2/2 |
+| MCP / SBOM / 证据内核 / 跨 Agent 自检 | `scripts/mcp_server.py --selftest` 10/10；`tools/sbom.py --selftest` 2/2；`scripts/evidence_kit.py --selftest` 8/8；`tools/cross_agent_pack.py --selftest` 4/4 |
+| 修辞与读者层补充清单 | `references/rhetoric-reader-supplement.md`：R1–R5 五条真实缺口 + 9 条可留边界 + 5 类非正式语体保护；`check_environment.py --docs` 校验编号与五要素 |
 
 ## 3. 检测器对照（如实记录，不作卖点）
 
@@ -38,7 +39,15 @@
 |---|---|---|
 | ≥2 名评分者三维盲评（自然度 / 作者风格 / 可读性） | **未测** | 需真实评分者按 `references/evaluation_template.md` 执行，不填虚构分数 |
 | ≥5 名真实用户盲评 + 第三方红队审计 | **未测** | 外部主体，不可代做 |
-| H-X09 消融（有/无 fidelity 反馈环、读 1 vs 2 份 reference、有/无 scan_patterns 初筛） | **未测** | 需真实模型对照实验；离线只能测 `scan_patterns` 命中覆盖率，不能冒充完整消融 |
+| H-X09 消融（有/无 fidelity 反馈环、读 1 vs 2 份 reference、有/无 scan_patterns 初筛） | 离线代理已测，真实模型对照**未测** | 见下方 4.1；构造陷阱例与静态命中不能替代真实模型实验 |
+
+### 4.1 H-X09 离线可测消融（复算：`python evaluation/ablation_offline.py`）
+
+| 消融项 | 离线实测结果 | 边界 |
+|---|---|---|
+| A1 有/无 `fidelity_check` 反馈环 | 20/20 构造陷阱被拦截（无反馈环则 20/20 放行）；14 组示例提示复核 6 组、golden 提示复核 1 组（G06） | 构造负例，不等于真实模型锚点保留率提升 |
+| A2 读 1 份 vs 2 份 reference | 1 份 30 条信号 / 17,769 B；2 份增 5 条缺口 + 9 条边界 + 5 类口语保护 / +11,775 B | 质量与耗时**未测**；据此不调整加载规则 |
+| A3 有/无 `scan_patterns` 初筛 | 5/8 组命中、11 处（改写后 5 处），覆盖 S5/S6/S8/S21/S23/S27/S28 | 只测命中覆盖，不推断成稿质量 |
 
 ## 5. 门禁与构建
 
