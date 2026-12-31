@@ -1,6 +1,6 @@
 # 评测卡（EVAL）
 
-版本：`1.8.0`
+版本：`1.8.1`
 口径：全部数字来自包内脚本或 `evaluation/` 离线核验，可复算；**离线静态判读不是真实模型会话证据**。不写「检测器通过率」作为卖点。
 
 ## 1. 触发
@@ -23,7 +23,7 @@
 | 跨端一致性 | `tests/cross_impl_vectors.json` 54 条 / 12 类；Python 54/54、浏览器 JS 54/54 一致 |
 | 变异测试 / fuzz | 7 维 + 8 类受保护片段 = 15/15 全杀；fuzz 9/9 无崩溃 |
 | 受保护片段与 fixtures 数 | `tests/fixtures.json`：fidelity 负向 11、正向 8；protected 正向 4、负向 4；`doc_check.py` 62/62 |
-| 声明台账 | `claims.json` 逐项绑定版本、信号数、引用数、fixtures 数、示例组数、体积基线；`claims_check.py` 改错任一数字即失败并点名 `file + claim_id` |
+| 声明台账 | `claims.json` 44 条逐项绑定版本、信号数、引用数、fixtures 数、示例组数、体积基线；`claims_check.py` 改错任一数字即失败并点名 `file + claim_id`；包内 41/41 一致、3 条 `scope=repo` 的 CI 声明在源码仓库校验，发布包跳过 |
 | MCP / SBOM / 证据内核 / 跨 Agent 自检 | `scripts/mcp_server.py --selftest` 10/10；`tools/sbom.py --selftest` 2/2；`scripts/evidence_kit.py --selftest` 8/8；`tools/cross_agent_pack.py --selftest` 4/4 |
 | 修辞与读者层补充清单 | `references/rhetoric-reader-supplement.md`：R1–R5 五条真实缺口 + 9 条可留边界 + 5 类非正式语体保护；`check_environment.py --docs` 校验编号与五要素 |
 

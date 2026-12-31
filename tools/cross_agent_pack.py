@@ -5,7 +5,7 @@
 固定 zip 时间戳与权限，两次构建逐字节一致。仅标准库。
 
 用法：
-  python tools/cross_agent_pack.py --version 1.8.0 --output <目录>
+  python tools/cross_agent_pack.py --version 1.8.1 --output <目录>
   python tools/cross_agent_pack.py --selftest
 退出码：0 成功；1 校验失败；2 参数或文件错误。
 """
