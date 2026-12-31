@@ -1,6 +1,6 @@
 # 评测卡（EVAL）
 
-版本：`1.8.1`
+版本：`1.9.0`
 口径：全部数字来自包内脚本或 `evaluation/` 离线核验，可复算；**离线静态判读不是真实模型会话证据**。不写「检测器通过率」作为卖点。
 
 ## 1. 触发
@@ -23,7 +23,7 @@
 | 跨端一致性 | `tests/cross_impl_vectors.json` 54 条 / 12 类；Python 54/54、浏览器 JS 54/54 一致 |
 | 变异测试 / fuzz | 7 维 + 8 类受保护片段 = 15/15 全杀；fuzz 9/9 无崩溃 |
 | 受保护片段与 fixtures 数 | `tests/fixtures.json`：fidelity 负向 11、正向 8；protected 正向 4、负向 4；`doc_check.py` 62/62 |
-| 声明台账 | `claims.json` 44 条逐项绑定版本、信号数、引用数、fixtures 数、示例组数、体积基线；`claims_check.py` 改错任一数字即失败并点名 `file + claim_id`；包内 41/41 一致、3 条 `scope=repo` 的 CI 声明在源码仓库校验，发布包跳过 |
+| 声明台账 | `claims.json` 44 条逐项绑定版本、信号数、引用数、fixtures 数、示例组数、体积基线（SKILL.md 101 行 / 11,867 B）；`claims_check.py` 改错任一数字即失败并点名 `file + claim_id`；包内 41/41 一致、3 条 `scope=repo` 的 CI 声明在源码仓库校验，发布包跳过 |
 | MCP / SBOM / 证据内核 / 跨 Agent 自检 | `scripts/mcp_server.py --selftest` 10/10；`tools/sbom.py --selftest` 2/2；`scripts/evidence_kit.py --selftest` 8/8；`tools/cross_agent_pack.py --selftest` 4/4 |
 | 修辞与读者层补充清单 | `references/rhetoric-reader-supplement.md`：R1–R5 五条真实缺口 + 9 条可留边界 + 5 类非正式语体保护；`check_environment.py --docs` 校验编号与五要素 |
 
@@ -37,7 +37,8 @@
 
 | 项目 | 状态 | 说明 |
 |---|---|---|
-| ≥2 名评分者三维盲评（自然度 / 作者风格 / 可读性） | **未测** | 需真实评分者按 `references/evaluation_template.md` 执行，不填虚构分数 |
+| 同题盲评（本 skill vs humanizer，8 题匿名对照） | 执行包就绪，真人评分**未测** | `evaluation/blind_eval/`：`blind_eval.py --selftest` 11/11；空模板汇总只报「待真人评分」，不生成任何分数；`answer_key.json` 与评分包分离 |
+| 3 名真实用户试用（任务 A/B/C） | 任务包就绪，**待回收 0/3**（**未测**） | `evaluation/trial_kit/`：3 份任务 + 反馈表 + 汇总脚本（`--selftest` 5/5）；未收到反馈前不生成结论 |
 | ≥5 名真实用户盲评 + 第三方红队审计 | **未测** | 外部主体，不可代做 |
 | H-X09 消融（有/无 fidelity 反馈环、读 1 vs 2 份 reference、有/无 scan_patterns 初筛） | 离线代理已测，真实模型对照**未测** | 见下方 4.1；构造陷阱例与静态命中不能替代真实模型实验 |
 
@@ -51,6 +52,6 @@
 
 ## 5. 门禁与构建
 
-- `check_environment.py --docs` ready；`SKILL.md` ≤180 行 / ≤18,432 B；Python 3.8 语法 PASS。
+- `check_environment.py --docs` ready；`SKILL.md` ≤180 行 / ≤12,000 B（实际 101 行 / 11,867 B）；Python 3.8 语法 PASS。
 - CI 6 矩阵（Python 3.8/3.11/3.13 × Ubuntu 22.04 / Ubuntu latest / Windows latest）全绿。
 - `tools/release.py` 固定 zip 时间戳与权限，两次构建逐字节一致；`tools/sbom.py --verify` 逐项核对 SBOM 与发布 zip。

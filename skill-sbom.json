@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "name": "humanize-writing-pro",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "hash_algorithm": "SHA-256",
   "generated_by": "tools/sbom.py --generate",
   "self_exclusion": "skill-sbom.json 不哈希自身；发布 zip 的 SHA256 见 SHA256SUMS",
   "file_count": 40,
-  "total_bytes": 411618,
+  "total_bytes": 406089,
   "files": [
     {
       "path": "EVAL.md",
-      "bytes": 4538,
-      "sha256": "9758E8C6928279E09B03FFC9F5D554E79431AC1F569855509193F36969FC17E7"
+      "bytes": 4928,
+      "sha256": "83317EB89467068C8DE67414545CB4EB86094C52C9F5375057593813341CB431"
     },
     {
       "path": "LICENSE",
@@ -21,17 +21,17 @@
     {
       "path": "PROVENANCE.md",
       "bytes": 2923,
-      "sha256": "69FD7A8A6F603F4466FFCF6EEF328D8B00D88E3D0ECA0300145364518EB50894"
+      "sha256": "0B4CF73798469F910216C075839F3BDEFE1CAC474AE7C154CB0B9499641DCE84"
     },
     {
       "path": "README.en.md",
-      "bytes": 6769,
-      "sha256": "AD460B4A46B97949AB292E8C2CB74757BEC3F860306BCC6947F02318FB507961"
+      "bytes": 7053,
+      "sha256": "3C85A2202FFAE8E2CC512307A66D4FE97B7813EA6BB175A70C3942BBD785A6FA"
     },
     {
       "path": "README.md",
-      "bytes": 5728,
-      "sha256": "D9BC548C66EF7852D2DC11DCBEC37ED9B7F95AB860795AB33F88FF3047756A6C"
+      "bytes": 6082,
+      "sha256": "3C5FD77F2B6B2D1C756D2005BA96A16961220A09DDB4F88FF02154C53B6286DF"
     },
     {
       "path": "SECURITY.md",
@@ -41,12 +41,12 @@
     {
       "path": "SKILL.en.md",
       "bytes": 23865,
-      "sha256": "C6544A8FE85FBAFAC60F60A6C9091BC9641681EB4AB2367C19CD337A1FF6C245"
+      "sha256": "DE916105B3A7C8524DA468099E77E73637D4E19FD24FA7D8A2B3758EA39C5FD1"
     },
     {
       "path": "SKILL.md",
-      "bytes": 18424,
-      "sha256": "AAC68EAF053452D28458755CF09D3887866B8BB807EF915695BA2D091466D500"
+      "bytes": 11867,
+      "sha256": "8D68EACEE8573FD9579377C961CDE842E7157E7AABDE4993053A1549C9218ECC"
     },
     {
       "path": "assets/fidelity.html",
@@ -56,7 +56,7 @@
     {
       "path": "claims.json",
       "bytes": 7512,
-      "sha256": "7C033416384B9FBDE9B01AA7D74EBC25DB4E06285D8072E905BCC2A899714215"
+      "sha256": "07E77BD4797C055925AFF1E6294B03B6A69E18DF9149170380DE5F2276FBF6EF"
     },
     {
       "path": "examples.html",
@@ -196,7 +196,7 @@
     {
       "path": "tools/cross_agent_pack.py",
       "bytes": 5972,
-      "sha256": "1A756B49F7D16100E7584093FEB512C535E84AAFA805F4DF7102CD0764B22EA9"
+      "sha256": "97201EB66B0B628D0D2955FBD781F253A843BD4DAEDDBEA770F1000D3868876F"
     },
     {
       "path": "tools/release.py",

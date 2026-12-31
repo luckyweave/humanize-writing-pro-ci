@@ -3,7 +3,7 @@
 ## 1. 身份与版本
 
 - 名称：`humanize-writing-pro`（AI语调消除大师）
-- 版本：`1.8.1`（与 `SKILL.md` frontmatter、`SKILL.en.md`、`claims.json`、`CHANGELOG.md` 同步）
+- 版本：`1.9.0`（与 `SKILL.md` frontmatter、`SKILL.en.md`、`claims.json`、`CHANGELOG.md` 同步）
 - 许可：MIT，见 `LICENSE`
 - 作者：Luckyweave；仓库：`https://github.com/luckyweave/humanize-writing-pro-ci`
 
@@ -22,9 +22,9 @@
 源码树即发布内容，无构建期生成物、无网络依赖、无第三方包。`tools/release.py` 固定 zip entry 时间戳为 `1980-01-01 00:00:00`、权限为 `0644`，相同源码两次构建得到**逐字节一致**的 zip。
 
 ```text
-python tools/release.py --version 1.8.1 --output dist
+python tools/release.py --version 1.9.0 --output dist
 python tools/sbom.py --generate
-python tools/sbom.py --verify dist/AI语调消除大师-v1.8.1.zip --sums dist/SHA256SUMS
+python tools/sbom.py --verify dist/AI语调消除大师-v1.9.0.zip --sums dist/SHA256SUMS
 ```
 
 - `skill-sbom.json` 登记包内除自身外全部文件的字节数与 SHA-256。

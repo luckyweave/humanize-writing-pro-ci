@@ -32,9 +32,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: 环境检查（含文档一致性）
         run: python scripts/check_environment.py --docs
-      - name: SKILL.md 体积门禁（≤180 行 / ≤18KB）
+      - name: SKILL.md 体积门禁（≤180 行 / ≤12KB）
         run: |
-          python -c "import io,sys; s=io.open('SKILL.md',encoding='utf-8').read(); n=s.count(chr(10)); b=len(s.encode('utf-8')); sys.exit(0 if n<=180 and b<=18432 else 1)"
+          python -c "import io,sys; s=io.open('SKILL.md',encoding='utf-8').read(); n=s.count(chr(10)); b=len(s.encode('utf-8')); sys.exit(0 if n<=180 and b<=12000 else 1)"
       - name: 脚本自检
         run: |
           python scripts/fidelity_check.py --selftest
@@ -56,6 +56,6 @@ jobs:
       - name: Python 与浏览器跨端一致性
         run: python tests/cross_impl_check.py
       - name: 发布打包门禁
-        run: python tools/release.py --version 1.8.1 --output dist
+        run: python tools/release.py --version 1.9.0 --output dist
       - name: SBOM 与发布包逐项校验
-        run: python tools/sbom.py --verify dist/AI语调消除大师-v1.8.1.zip --sums dist/SHA256SUMS
+        run: python tools/sbom.py --verify dist/AI语调消除大师-v1.9.0.zip --sums dist/SHA256SUMS
